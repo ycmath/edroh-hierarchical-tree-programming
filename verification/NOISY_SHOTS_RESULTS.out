@@ -1,0 +1,12 @@
+=== Replay 4: Additive Noise Stability & Physical Shot Complexity ===
+R4.1 PASS: Tight 16*eta unshared witness verified; canonical anchoring recovers 20/20 trials at theta_min=9*eta (0.45) with tol=4*eta.
+R4.2 PASS [bal64, pos, eta=0.05]: calls=265, 100% topo, max_wt_err=0.1479 (<=0.40).
+R4.2 PASS [bal64, sgn, eta=0.05]: calls=265, 100% topo, max_wt_err=0.1479 (<=0.40).
+R4.2 PASS [bal256, pos, eta=0.05]: calls=1332, 100% topo, max_wt_err=0.1349 (<=0.40).
+R4.2 PASS [bal256, sgn, eta=0.05]: calls=1332, 100% topo, max_wt_err=0.1349 (<=0.40).
+R4.2 PASS [comb33, pos, eta=0.05]: calls=86, 100% topo, max_wt_err=0.1166 (<=0.40).
+R4.2 PASS [comb33, sgn, eta=0.05]: calls=86, 100% topo, max_wt_err=0.1166 (<=0.40).
+R4.3 PASS [bal64]: B=262, theta_min=1, N_shots=117,703,499,220 (delta=1e-4) vs passive >= 2^63.
+R4.3 PASS [bal256]: B=1039, theta_min=1, N_shots=10,232,869,095,792 (delta=1e-4) vs passive >= 2^255.
+R4.4 PASS: Exact 18,000-shot/rail physical Bernoulli simulation on n=4 signed tree recovered 100% in 9 queries.
+VERDICT: NOISY_SHOTS PASS

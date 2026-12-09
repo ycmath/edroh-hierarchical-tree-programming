@@ -1,0 +1,9 @@
+=== Replay 2: Single-Rail Failure vs EDROH Dual-Rail Rescue & Extensions ===
+R2.1 PASS: n=3 signed witness breaks single-rail (h_p(0,1)=0 < 1); EDROH recovers topology, weights, and CON.
+R2.2 PASS: n=4 height-collision witness misroutes leaf 3 on single rail; EDROH recovers 100% + CON onset.
+R2.3 PASS [bal64, n=64]: queries=265 (UB=505, all-pairs=2081), single-rail=FAIL, dual-rail=63/63 exact + 1024/1024 unseen + CON exact.
+R2.3 PASS [bal256, n=256]: queries=1332 (UB=2551, all-pairs=32897), single-rail=FAIL, dual-rail=255/255 exact + 1024/1024 unseen + CON exact.
+R2.3 PASS [comb33, n=33]: queries=86 (UB=226, all-pairs=562), single-rail=FAIL, dual-rail=32/32 exact + 1024/1024 unseen + CON exact.
+R2.4 PASS: Fan-in>=2 GTree (n=15) recovered 100% (7/7 nodes, 65 queries); CE1/CE2 + star20 (127 < 211) + 30 random trees PASS.
+R2.5 PASS: Literal-negated AND tree collapses at 1-corner, restored at 1^alpha, and 2^n-1 unknown-alpha lower bound verified.
+VERDICT: EDROH_TREES PASS

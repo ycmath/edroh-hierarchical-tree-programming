@@ -1,0 +1,6 @@
+=== Replay 3: Sharp Minimax Lower Bounds ===
+R3.1 PASS: Passive n=4, J=2 exact indistinguishability = 225/512 == (1/2)*(1-2^-4)^2.
+R3.2 PASS: (2n-3)!! exact counts n=2..6 (1..945); n=65536: Q_ub/log3(B_n)=1.83383 -> log2(3)=1.58496, Q_ub/log2(B_n)=1.15701 -> 1.
+R3.3 PASS: Signed singleton witness -1_{-cd} verified on all 2^n inputs for n=4,5,8 and exact Q_signed(3)=4.
+R3.4 PASS: Positive Farkas separation beats 1+n+C(n,2): n=4 Q=7 (<11, 11/11 Q=6 fail), n=5 Q=11 (<16); C4 obstruction verified.
+VERDICT: MINIMAX_BOUNDS PASS

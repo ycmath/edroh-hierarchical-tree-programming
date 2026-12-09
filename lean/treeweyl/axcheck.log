@@ -1,0 +1,113 @@
+'TreeWeyl.pm1_xor' does not depend on any axioms
+'TreeWeyl.pm1_sq' does not depend on any axioms
+'TreeWeyl.iabs_nonneg' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.iabs_neg' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.iabs_mul' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.bxor_comm' does not depend on any axioms
+'TreeWeyl.bxor_assoc' does not depend on any axioms
+'TreeWeyl.bxor_zero_left' does not depend on any axioms
+'TreeWeyl.bxor_zero_right' does not depend on any axioms
+'TreeWeyl.bxor_self' does not depend on any axioms
+'TreeWeyl.bdot_symm' does not depend on any axioms
+'TreeWeyl.bdot_zero_left' does not depend on any axioms
+'TreeWeyl.bdot_zero_right' does not depend on any axioms
+'TreeWeyl.bdot_xor_left' does not depend on any axioms
+'TreeWeyl.bdot_xor_right' does not depend on any axioms
+'TreeWeyl.sumBV_congr' does not depend on any axioms
+'TreeWeyl.sumBV_const_zero' does not depend on any axioms
+'TreeWeyl.sumBV_scale' depends on axioms: [propext]
+'TreeWeyl.sumBV_delta_all_q' depends on axioms: [propext]
+'TreeWeyl.weylChart_id_all_q' depends on axioms: [propext]
+'TreeWeyl.weylChart_mono_right_all_q' depends on axioms: [propext]
+'TreeWeyl.weylChart_mono_word_all_q' depends on axioms: [propext]
+'TreeWeyl.mono_reversible_orthog_all_q' depends on axioms: [propext]
+'TreeWeyl.bget_bsetFlip_same' does not depend on any axioms
+'TreeWeyl.bget_bsetFlip_ne' does not depend on any axioms
+'TreeWeyl.bsetFlip_invol' does not depend on any axioms
+'TreeWeyl.toffoli_invol_and_weyl_all_q' depends on axioms: [propext]
+'TreeWeyl.edroh_mono_defect_transport_all_q' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.posPart_nonneg' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.negPart_nonneg' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.iabs_eq_pos_add_neg' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.id_eq_pos_sub_neg' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.subMonom_allOnes' depends on axioms: [propext]
+'TreeWeyl.subMonom_dropOne' does not depend on any axioms
+'TreeWeyl.subMonom_dropTwo' does not depend on any axioms
+'TreeWeyl.mixedDiff_subMonom' depends on axioms: [propext]
+'TreeWeyl.mixedDiff_add' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.mixedDiff_sub' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.mixedDiff_scale' depends on axioms: [propext]
+'TreeWeyl.mixedDiff_evalWith_eq_lcaSum' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.lcaSum_zero_of_not_left' does not depend on any axioms
+'TreeWeyl.lcaSum_zero_of_not_right' does not depend on any axioms
+'TreeWeyl.lcaSum_split_at_root' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.lcaSum_split_at_root_symm' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.lcaSum_iabs_nonneg' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.iabs_pos_of_ne' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.lcaSum_iabs_pos' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.support_ultrametric_all_trees' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.lcaSum_add_eq' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.lcaSum_sub_eq' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.lcaSum_congr_fn' does not depend on any axioms
+'TreeWeyl.lcaSum_posPart_nonneg' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.lcaSum_negPart_nonneg' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.edroh_tree_conflict_localization' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.single_rail_n3_witness' does not depend on any axioms
+'TreeWeyl.single_rail_n4_height_collision' does not depend on any axioms
+'TreeWeyl.subMonomG_allOnes' does not depend on any axioms
+'TreeWeyl.subMonomGList_allOnes' does not depend on any axioms
+'TreeWeyl.subMonomG_dropOne' does not depend on any axioms
+'TreeWeyl.subMonomGList_dropOne' does not depend on any axioms
+'TreeWeyl.subMonomG_dropTwo' does not depend on any axioms
+'TreeWeyl.subMonomGList_dropTwo' does not depend on any axioms
+'TreeWeyl.mixedDiff_subMonomG' does not depend on any axioms
+'TreeWeyl.mixedDiff_evalWithG_eq_lcaSumG' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.mixedDiff_evalWithGList_eq_lcaSumGList' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.passive_root_indistinguishable_outside_allOnes' depends on axioms: [propext]
+'TreeWeyl.terHitCount_add_le' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.terHitCount_leaf_le_one' depends on axioms: [propext]
+'TreeWeyl.terHitCount_leaf_nodup' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.ternary_tree_hit_count_le_pow3' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.noise_comparison_margins_int' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.noise_canonical_anchor_margins_int' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.add_two_mul_emod_two' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.even_weight_node_mod2_invisible' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.mod2_readout_blindness_witness' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.mod_p_nonneg_injective' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.mod_p_signed_injective' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.mod_p_signed_boundary_collision' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.subMonomAlpha_shifted' does not depend on any axioms
+'TreeWeyl.evalWithAlpha_shifted' does not depend on any axioms
+'TreeWeyl.mixedDiffAt_evalWithAlpha_eq_lcaSum' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.starMonom_bar_alpha' does not depend on any axioms
+'TreeWeyl.starMonom_zero_of_mismatch' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.star_alpha_indistinguishable_outside_spikes' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.compShiftPi_append' does not depend on any axioms
+'TreeWeyl.compMultPhi_append' depends on axioms: [propext]
+'TreeWeyl.compShiftPi_reverse_invol_all_q' depends on axioms: [propext]
+'TreeWeyl.compMultPhi_unit' does not depend on any axioms
+'TreeWeyl.toffoli_word_uncompute_id_all_q' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.tree4_ancilla_compute_and_uncompute' does not depend on any axioms
+'TreeWeyl.subMonomG_eq_ifb_allTrueOn' does not depend on any axioms
+'TreeWeyl.subMonomGList_eq_ifb_allTrueOnList' does not depend on any axioms
+'TreeWeyl.allTrueOn_addX' depends on axioms: [propext]
+'TreeWeyl.allTrueOnList_addX' depends on axioms: [propext]
+'TreeWeyl.allTrueOn_of_not_addX' depends on axioms: [propext]
+'TreeWeyl.allTrueOnList_of_not_addX' depends on axioms: [propext]
+'TreeWeyl.allOtherTrue_eq_not_hasOtherFalse' does not depend on any axioms
+'TreeWeyl.allOtherTrueList_eq_not_hasOtherFalseList' does not depend on any axioms
+'TreeWeyl.gProbe_subMonomG' depends on axioms: [propext]
+'TreeWeyl.gProbe_add' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.gProbe_scale' depends on axioms: [propext]
+'TreeWeyl.gProbe_evalWithG_eq_activeSum' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.gProbe_evalWithGList_eq_activeSumList' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.prefixProdDrop_factor_single' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.prefixProdDrop_factor_pair' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.prefixProdDrop_eq_matchesAllCond' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.singleton_neg_cd_identity_all_n' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.c4_swap_polynomial_id' does not depend on any axioms
+'TreeWeyl.c4_swap_agrees_outside_4cycle' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.activeGProbeSum_iabs_nonneg' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.activeGProbeSumList_iabs_nonneg' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.gProbe_evalSupport_pos_at_active_node' depends on axioms: [propext, Quot.sound]
+'TreeWeyl.centroid_halving_bound' depends on axioms: [propext, Quot.sound]

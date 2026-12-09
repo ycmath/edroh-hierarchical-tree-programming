@@ -1,0 +1,5 @@
+=== Replay 1: General Monomial Weyl Execution & Readout Separation ===
+R1.1 PASS: K_{T U_{pi,phi}} matches dense matrix product identically for q=1..4 (bijective & non-bijective pi).
+R1.2 PASS: Arbitrary-depth monomial word & EDROH defect transport Delta_2 = |Phi| * Delta_2(src) exact.
+R1.3 PASS: Depth-5 Toffoli tree uncomputes cleanly (0 EDROH defect), exposes mod-2 blindness, and verifies Z/13Z signed vs Z/7Z per-rail bounds.
+VERDICT: MONOMIAL_WEYL PASS

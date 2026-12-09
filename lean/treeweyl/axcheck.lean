@@ -1,0 +1,124 @@
+import TreeWeyl
+
+open TreeWeyl
+
+-- Module 1: TreeWeyl.MonomialWeyl
+#print axioms pm1_xor
+#print axioms pm1_sq
+#print axioms iabs_nonneg
+#print axioms iabs_neg
+#print axioms iabs_mul
+#print axioms bxor_comm
+#print axioms bxor_assoc
+#print axioms bxor_zero_left
+#print axioms bxor_zero_right
+#print axioms bxor_self
+#print axioms bdot_symm
+#print axioms bdot_zero_left
+#print axioms bdot_zero_right
+#print axioms bdot_xor_left
+#print axioms bdot_xor_right
+#print axioms sumBV_congr
+#print axioms sumBV_const_zero
+#print axioms sumBV_scale
+#print axioms sumBV_delta_all_q
+#print axioms weylChart_id_all_q
+#print axioms weylChart_mono_right_all_q
+#print axioms weylChart_mono_word_all_q
+#print axioms mono_reversible_orthog_all_q
+#print axioms bget_bsetFlip_same
+#print axioms bget_bsetFlip_ne
+#print axioms bsetFlip_invol
+#print axioms toffoli_invol_and_weyl_all_q
+#print axioms edroh_mono_defect_transport_all_q
+
+-- Module 2: TreeWeyl.TreeMixedDiff
+#print axioms posPart_nonneg
+#print axioms negPart_nonneg
+#print axioms iabs_eq_pos_add_neg
+#print axioms id_eq_pos_sub_neg
+#print axioms subMonom_allOnes
+#print axioms subMonom_dropOne
+#print axioms subMonom_dropTwo
+#print axioms mixedDiff_subMonom
+#print axioms mixedDiff_add
+#print axioms mixedDiff_sub
+#print axioms mixedDiff_scale
+#print axioms mixedDiff_evalWith_eq_lcaSum
+#print axioms lcaSum_zero_of_not_left
+#print axioms lcaSum_zero_of_not_right
+#print axioms lcaSum_split_at_root
+#print axioms lcaSum_split_at_root_symm
+#print axioms lcaSum_iabs_nonneg
+#print axioms iabs_pos_of_ne
+#print axioms lcaSum_iabs_pos
+#print axioms support_ultrametric_all_trees
+#print axioms lcaSum_add_eq
+#print axioms lcaSum_sub_eq
+#print axioms lcaSum_congr_fn
+#print axioms lcaSum_posPart_nonneg
+#print axioms lcaSum_negPart_nonneg
+#print axioms edroh_tree_conflict_localization
+#print axioms single_rail_n3_witness
+#print axioms single_rail_n4_height_collision
+#print axioms subMonomG_allOnes
+#print axioms subMonomGList_allOnes
+#print axioms subMonomG_dropOne
+#print axioms subMonomGList_dropOne
+#print axioms subMonomG_dropTwo
+#print axioms subMonomGList_dropTwo
+#print axioms mixedDiff_subMonomG
+#print axioms mixedDiff_evalWithG_eq_lcaSumG
+#print axioms mixedDiff_evalWithGList_eq_lcaSumGList
+#print axioms passive_root_indistinguishable_outside_allOnes
+#print axioms terHitCount_add_le
+#print axioms terHitCount_leaf_le_one
+#print axioms terHitCount_leaf_nodup
+#print axioms ternary_tree_hit_count_le_pow3
+#print axioms noise_comparison_margins_int
+#print axioms noise_canonical_anchor_margins_int
+
+-- Module 3: TreeWeyl.ReadoutAndLiteral
+#print axioms add_two_mul_emod_two
+#print axioms even_weight_node_mod2_invisible
+#print axioms mod2_readout_blindness_witness
+#print axioms mod_p_nonneg_injective
+#print axioms mod_p_signed_injective
+#print axioms mod_p_signed_boundary_collision
+#print axioms subMonomAlpha_shifted
+#print axioms evalWithAlpha_shifted
+#print axioms mixedDiffAt_evalWithAlpha_eq_lcaSum
+#print axioms starMonom_bar_alpha
+#print axioms starMonom_zero_of_mismatch
+#print axioms star_alpha_indistinguishable_outside_spikes
+#print axioms compShiftPi_append
+#print axioms compMultPhi_append
+#print axioms compShiftPi_reverse_invol_all_q
+#print axioms compMultPhi_unit
+#print axioms toffoli_word_uncompute_id_all_q
+#print axioms tree4_ancilla_compute_and_uncompute
+
+-- Module 4: TreeWeyl.BoundsAndGTree
+#print axioms subMonomG_eq_ifb_allTrueOn
+#print axioms subMonomGList_eq_ifb_allTrueOnList
+#print axioms allTrueOn_addX
+#print axioms allTrueOnList_addX
+#print axioms allTrueOn_of_not_addX
+#print axioms allTrueOnList_of_not_addX
+#print axioms allOtherTrue_eq_not_hasOtherFalse
+#print axioms allOtherTrueList_eq_not_hasOtherFalseList
+#print axioms gProbe_subMonomG
+#print axioms gProbe_add
+#print axioms gProbe_scale
+#print axioms gProbe_evalWithG_eq_activeSum
+#print axioms gProbe_evalWithGList_eq_activeSumList
+#print axioms prefixProdDrop_factor_single
+#print axioms prefixProdDrop_factor_pair
+#print axioms prefixProdDrop_eq_matchesAllCond
+#print axioms singleton_neg_cd_identity_all_n
+#print axioms c4_swap_polynomial_id
+#print axioms c4_swap_agrees_outside_4cycle
+#print axioms activeGProbeSum_iabs_nonneg
+#print axioms activeGProbeSumList_iabs_nonneg
+#print axioms gProbe_evalSupport_pos_at_active_node
+#print axioms centroid_halving_bound

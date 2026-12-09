@@ -1,0 +1,993 @@
+% !TEX program = pdflatex
+% Public edition v1.0 (2026). Compile three times with pdfLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1.05in,headheight=14pt]{geometry}
+\usepackage{mathtools,amsthm}
+\usepackage{newtxtext,newtxmath}
+\PassOptionsToPackage{nopatch=footnote}{microtype}
+\usepackage[final,expansion=alltext,protrusion=true]{microtype}
+\linespread{1.06}
+\usepackage{booktabs,array,enumitem,caption}
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+\usepackage{tabularx,placeins}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,calc,backgrounds,fit,decorations.pathreplacing}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\hypersetup{
+  colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black,
+  pdftitle={Epistemic Dual-Rail Holographic Space Programming for Degree-Growing Hierarchical Circuits: Mixed-Difference LCA Recovery and Noisy Physical Sample Complexity},
+  pdfauthor={Won Chul Yang},pdfsubject={Dual-Rail Carrier Program, Companion Release 18},
+  pdfkeywords={Weyl charts, EDROH, Toffoli trees, query complexity, Hoeffding bounds, Lean 4},
+  bookmarksnumbered=true,pdfdisplaydoctitle=true
+}
+\urlstyle{same}
+\DeclareUrlCommand\id{\def\UrlFont{\ttfamily}\def\UrlBreaks{\do\_\do\/\do\.}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{#1}}
+\newcommand{\repo}[1]{\url{https://github.com/ycmath/#1}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{fact}{Fact}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\numberwithin{equation}{section}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.16}
+\addtolength{\oddsidemargin}{2.5pt}
+\addtolength{\evensidemargin}{2.5pt}
+\addtolength{\textwidth}{-5pt}
+\addtolength{\textheight}{-4.5pt}
+\renewcommand{\topfraction}{.92}
+\renewcommand{\textfraction}{.07}
+\renewcommand{\floatpagefraction}{.82}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\textfloatsep}{14pt plus 3pt minus 2pt}
+\setlength{\intextsep}{13pt plus 3pt minus 2pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\definecolor{inkblue}{HTML}{29485D}
+\definecolor{inkteal}{HTML}{256460}
+\definecolor{inkochre}{HTML}{82552E}
+\tikzset{
+  flow/.style={-{Stealth[length=2mm,width=1.5mm]},draw=inkblue,line width=.65pt},
+  frame/.style={draw=inkblue!70,fill=inkblue!3,line width=.55pt,rounded corners=1.4pt},
+  native/.style={draw=inkteal!85,fill=inkteal!5,line width=.55pt,rounded corners=1.4pt},
+  warn/.style={draw=inkochre!85,fill=inkochre!6,line width=.55pt,rounded corners=1.4pt},
+  paneltitle/.style={font=\sffamily\small\bfseries,text=inkblue},
+  annotation/.style={font=\sffamily\footnotesize,align=center},
+  cell/.style={align=center,inner xsep=5pt,inner ysep=5pt}
+}
+
+\title{\LARGE Epistemic Dual-Rail Holographic Space Programming\\
+for Degree-Growing Hierarchical Circuits:\\
+Mixed-Difference LCA Recovery and Noisy Physical Sample Complexity}
+\author{Won Chul Yang\\
+\small Independent Researcher, Republic of Korea\\
+\small\texttt{wcy0969@gmail.com}}
+\date{\small Public edition v1.0 (2026)\\[2pt]
+\small Companion Release 18 of the Dual-Rail Carrier Program}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A flat Weyl chart represents an operator on $q$ binary wires through columnwise Walsh transforms.
+Because phase-polynomial circuit libraries of fixed Boolean order $t$ close under composition, deep
+words within those classes remain bounded at degree at most $t$. Here we study unknown-topology
+hierarchical reversible circuits built from ancilla Toffoli trees whose multilinear Boolean degree
+grows exponentially as $n = 2^L$ with depth $L$. We establish a general monomial Weyl
+right-composition law for arbitrary operators $U_{\pi,\phi}|x\rangle = \phi(x)|\pi(x)\rangle$, prove
+exact Epistemic Dual-Rail Operator Holography collision-defect transport across depth-$O(\log n)$
+ancilla realizations, and classify five physical readout models from mod-2 sign blindness to modular
+phase registers ($p > 2B$ signed versus $p > B$ per dual rail) and bounded-range shot estimation.
+For unknown-topology signed conjunction trees, single-rail four-point mixed differences violate
+ultrametricity already at $n = 3$ and exhibit grandparent-root height collisions at $n = 4$. Lifting
+internal weights onto the dual-rail carrier space restores strict support ultrametricity, recovering
+exact topology and signed weights in $n\log_2 n + O(n)$ adaptive queries with zero additional
+polarity probes while localizing conflicting-sign branches. We extend adaptive $O(n\log n)$ recovery
+to arbitrary fan-in trees via baseline-subtracted subset probing, establish sharp passive, adaptive,
+and three-regime predetermined minimax lower bounds, and tighten additive noise recovery from $16\eta$
+to $8\eta$ via canonical left-representative anchoring to achieve polynomial Hoeffding physical shot
+complexity.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Weyl charts, Epistemic Dual-Rail Operator Holography, hierarchical
+Toffoli circuits, ultrametric tree reconstruction, query complexity, Hoeffding bounds, Lean~4.\\[3pt]
+\textbf{MSC 2020.} 81P68 (Primary), 68Q12, 05C05, 94A17, 03B53, 68V20 (Secondary).
+
+\section{Introduction}\label{sec:intro}
+
+Companion Release~15~\cite{Yang15} realized Epistemic Dual-Rail Operator Holography (EDROH) on $4^q$
+signed arrays via the idempotent-floor monoid and scaled collision defect
+$\Delta_2(w) = (w^+ + w^-) - |w^+ - w^-| = 2(s - |p|) = 2\Delta_0^{(2)}(w)$ over
+$\mathrm{Fix}(J)\oplus\mathrm{Flip}(J)$~\cite{Yang3,Yang4,Yang11}. Companion Release~16~\cite{Yang16}
+connected that carrier substrate to the flat Weyl chart
+$K_T(u,x) = \sum_{y\in\mathbb{F}_2^q}(-1)^{\langle u, y\oplus x\rangle_2}T_{y,x}$ and proved native
+execution rules for signed translations $U_{a,P}|x\rangle = (-1)^{P(x)}|x\oplus a\rangle$ of fixed
+Boolean degree $\deg(P)\le t$. Because the degree-$t$ phase-polynomial group $G_t$ is closed under
+matrix multiplication, compositions of arbitrary circuit depth in $G_t$ stay inside Boolean degree
+$t$. Learning circuit parameters from terminal probes in $G_t$ relies on Reed--Muller top-degree
+peeling~\cite{MacWilliamsSloane1977,Carlet2021,Yang16}.
+
+Hierarchical reversible computation overcomes the fixed-degree restriction by introducing clean ancilla
+wires driven by three-wire Toffoli conjunctions. A balanced binary tree of $n-1$ Toffoli gates on
+$n$ input wires and $n-1$ ancilla wires has parallel depth $L = \log_2 n$, yet its root wire computes
+the degree-$n = 2^L$ product $\prod_{j=1}^n x_j$. Evaluating weighted linear combinations over
+all internal nodes yields unknown-topology signed conjunction functions
+\begin{equation}\label{eq:tree_fn}
+ f(x) = \sum_{v \in \mathrm{int}(T)} \theta_v \prod_{j \in S_v} x_j,
+ \qquad x \in \{0,1\}^n, \qquad \theta_v \in \mathbb{R}\setminus\{0\},
+\end{equation}
+where $T$ is a rooted tree on leaf set $[n] = \{0,\dots,n-1\}$ and $S_v \subseteq [n]$ denotes the
+leaf set below internal node $v$. When weights $\theta_v$ carry mixed signs, additive cancellation
+along ancestor chains destroys the monotonicity exploited in positive-weight phylogeny and
+distance-tree algorithms~\cite{KannanLawlerWarnow1996}. Neither passive random sampling nor single-rail
+adaptive search avoids failure on minimal three-leaf and four-leaf signed circuits.
+
+Section~\ref{sec:mono} generalizes chart-native execution and EDROH defect transport from signed
+translations to arbitrary monomial operators $U_{\pi,\phi}|x\rangle = \phi(x)|\pi(x)\rangle$, builds
+the depth-$O(\log n)$ ancilla Toffoli realization, and classifies five readout models.
+Section~\ref{sec:edroh_trees} proves the single-rail signed obstruction witnesses, establishes exact
+EDROH dual-rail rescue and conflict localization, and extends recovery to arbitrary fan-in rooted
+trees and literal-negated conjunction trees. Section~\ref{sec:minimax} derives sharp minimax lower
+bounds for passive, adaptive, and predetermined query models. Section~\ref{sec:noise} proves additive
+noise stability thresholds ($16\eta$ unshared versus $8\eta$ canonical anchoring) and physical
+Hoeffding shot bounds, resolving the noisy physical Weyl sample-complexity problem~\cite{Yang16}
+while separating cubic intermediate-Hadamard circuits in the $\#\mathrm{P}$-hard multi-path
+regime~\cite{Valiant1979,Montanaro2017}. Section~\ref{sec:impl} maps the proved claims to the
+core-only Lean~4 library and standard-library Python verification replays, and Section~\ref{sec:scope}
+collects scope boundaries and open problems.
+
+\section{Monomial Weyl Execution and Readout Separation}\label{sec:mono}
+
+Fix $q \ge 0$, $V = \mathbb{F}_2^q$, $N = 2^q$, inner product
+$\langle u,x\rangle_2 = \bigoplus_{r=0}^{q-1} u_r x_r$, and character
+$\chi_u(x) = (-1)^{\langle u,x\rangle_2}$. As in Companion Release~16~\cite{Yang16}, the unscaled
+flat Weyl chart of $T \in \mathbb{C}^{N\times N}$ is
+\begin{equation}\label{eq:weyl_def}
+ K_T(u, x) = \sum_{y \in V} \chi_u(y \oplus x)\, T_{y, x}.
+\end{equation}
+
+\begin{definition}[General monomial operator]\label{def:mono_op}
+Given any address map $\pi : V \to V$ and scalar multiplier $\phi : V \to \mathbb{C}$, the
+\emph{monomial operator} $U_{\pi,\phi} \in \mathbb{C}^{N\times N}$ acts on basis vectors by
+$U_{\pi,\phi}|x\rangle = \phi(x)|\pi(x)\rangle$, equivalently $(U_{\pi,\phi})_{z,x} = \phi(x)\mathbf{1}_{z=\pi(x)}$.
+When $\pi$ is a bijection and $|\phi(x)| = 1$ everywhere, $U_{\pi,\phi}$ is a reversible monomial
+unitary. Setting $\pi(x) = x \oplus a$ and $\phi(x) = (-1)^{P(x)}$ specializes to signed translations
+$U_{a,P}$.
+\end{definition}
+
+\begin{theorem}[Monomial right composition and arbitrary-depth word law]\label{thm:mono_right}
+Let $T \in \mathbb{C}^{N\times N}$, $\pi : V \to V$, and $\phi : V \to \mathbb{C}$ be arbitrary.
+\begin{enumerate}[label=(\roman*),font=\upshape,leftmargin=2.2em,itemsep=2pt,topsep=4pt]
+\item For all $(u, x) \in V^2$,
+\begin{equation}\label{eq:mono_right}
+ K_{T U_{\pi,\phi}}(u, x) = \phi(x)\,(-1)^{\langle u, x \oplus \pi(x)\rangle_2}\,K_T(u, \pi(x)).
+\end{equation}
+\item For any finite gate word $w = ((\pi_1,\phi_1),\dots,(\pi_L,\phi_L))$ acting chronologically as
+$U_w = U_{\pi_L,\phi_L}\cdots U_{\pi_1,\phi_1}$, define recursively $\Pi_{<1} = \mathrm{id}_V$,
+$\Pi_{\le r} = \pi_r \circ \Pi_{<r}$, $\Pi_w = \Pi_{\le L}$, and
+$\Phi_w(x) = \prod_{r=1}^L \phi_r(\Pi_{<r}(x))$. Then $U_w = U_{\Pi_w, \Phi_w}$,
+\begin{equation}\label{eq:mono_word}
+ K_{T U_w}(u, x) = \Phi_w(x)\,(-1)^{\langle u, x \oplus \Pi_w(x)\rangle_2}\,K_T(u, \Pi_w(x)),
+\end{equation}
+and taking $T = I_N$ gives $K_{U_w}(u,x) = \Phi_w(x)(-1)^{\langle u, x \oplus \Pi_w(x)\rangle_2}$.
+\item If $\pi$ is bijective and $|\phi(x)| = 1$ for all $x \in V$, then
+$U_{\pi,\phi}^* U_{\pi,\phi} = U_{\pi,\phi} U_{\pi,\phi}^* = I_N$ and
+$\|K_{T U_{\pi,\phi}}\|_F = \|K_T\|_F = \sqrt{N}\|T\|_F$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For~(i), column~$x$ of $U_{\pi,\phi}$ has the single nonzero row $z = \pi(x)$ with amplitude
+$\phi(x)$, so $(T U_{\pi,\phi})_{y,x} = \phi(x) T_{y,\pi(x)}$. Writing
+$y \oplus x = (x \oplus \pi(x)) \oplus (y \oplus \pi(x))$ inside~\eqref{eq:weyl_def} extracts
+$\phi(x)(-1)^{\langle u, x\oplus\pi(x)\rangle_2}$ outside the sum over $y$, leaving $K_T(u,\pi(x))$.
+For~(ii), induction on $L$ holds trivially at $L=0$ ($\Pi_\varepsilon = \mathrm{id}_V$,
+$\Phi_\varepsilon \equiv 1$). Writing $w = g_1 :: w'$ with $U_w = U_{w'} U_{g_1}$, applying~(i) to
+$T' = T U_{w'}$ and $g_1 = (\pi_1,\phi_1)$ yields
+$\phi_1(x)(-1)^{\langle u, x\oplus\pi_1(x)\rangle_2}\Phi_{w'}(\pi_1(x))(-1)^{\langle u, \pi_1(x)\oplus\Pi_{w'}(\pi_1(x))\rangle_2}K_T(u,\Pi_{w'}(\pi_1(x)))$,
+and $\mathbb{F}_2$-linearity cancels $\pi_1(x)$ inside $\langle u, \cdot\rangle_2$. Substituting
+$T = I_N$ uses $K_{I_N} \equiv 1$~\cite{Yang16}. For~(iii),
+$(U_{\pi,\phi}^* U_{\pi,\phi})_{y,x} = |\phi(x)|^2 \mathbf{1}_{\pi(y)=\pi(x)} = \mathbf{1}_{y=x}$ by
+bijectivity and unit modulus, and unitarity preserves the Frobenius norm while Parseval for the flat
+chart gives $\|K_T\|_F = \sqrt{N}\|T\|_F$.
+\end{proof}
+
+Write $J(a, b) = (b, a)$ for the negation-free rail-swap involution ($\mathrm{dec}(J) = 0$~\cite{Yang11})
+used for dual-rail sign flips in Companion Release~16~\cite{Yang16} (written $P$ in Companion
+Release~15~\cite{Yang15}). An EDROH cell $w = (w^+, w^-) \in \mathbb{R}_{\ge 0}^2$ carries scaled
+support $2s = w^+ + w^-$, scaled polarity $2p = w^+ - w^-$, and collision defect
+\begin{equation}\label{eq:edroh_bridge}
+ \Delta_2(w) := (w^+ + w^-) - |w^+ - w^-| = 2(s - |p|) = 2\Delta_0^{(2)}(w),
+\end{equation}
+where $\Delta_0^{(2)}(w) = \min(w^+, w^-)$ is the unscaled floor defect at threshold $f=0$~\cite{Yang15}.
+
+\begin{theorem}[EDROH defect transport under real monomial gates]\label{thm:edroh_transport}
+Let $W : V^2 \to \mathbb{R}_{\ge 0}^2$ be any EDROH chart and $(\pi, \phi)$ any monomial gate with
+real multiplier $\phi : V \to \mathbb{R}$. Split $\phi(x)$ conflict-free via
+$(\phi^+(x), \phi^-(x)) = (\max(\phi(x),0), \max(-\phi(x),0))$, form the swapped source
+$(w_{\mathrm{sw}}^+, w_{\mathrm{sw}}^-) := J^{\langle u, x\oplus\pi(x)\rangle_2}(W(u,\pi(x)))$, and set
+\[
+ w'^+(u,x) := \phi^+(x)w_{\mathrm{sw}}^+ + \phi^-(x)w_{\mathrm{sw}}^-, \qquad
+ w'^-(u,x) := \phi^+(x)w_{\mathrm{sw}}^- + \phi^-(x)w_{\mathrm{sw}}^+.
+\]
+Then $s'(u,x) = |\phi(x)|s(u,\pi(x))$, $p'(u,x) = \phi(x)(-1)^{\langle u, x\oplus\pi(x)\rangle_2}p(u,\pi(x))$,
+and exact defect transport holds across all $(u,x) \in V^2$, giving
+\begin{equation}\label{eq:edroh_transport}
+ \Delta_2\bigl(W'(u,x)\bigr) = |\phi(x)|\,\Delta_2\bigl(W(u,\pi(x))\bigr).
+\end{equation}
+Nonnegativity $W'(u,x) \ge 0$ is preserved, zero collision defects remain identically zero at any
+depth, and every unit-modulus real monomial gate ($|\phi(x)| = 1$) preserves $\Delta_2$ identically.
+\end{theorem}
+\begin{proof}
+Because $\phi^+ + \phi^- = |\phi(x)|$ and $\phi^+ - \phi^- = \phi(x)$, adding and subtracting the two
+coordinate rules gives $w'^+ + w'^- = |\phi(x)|(w_{\mathrm{sw}}^+ + w_{\mathrm{sw}}^-)$ and
+$w'^+ - w'^- = \phi(x)(w_{\mathrm{sw}}^+ - w_{\mathrm{sw}}^-)$. Since $J^\beta$ preserves $w^+ + w^-$
+and scales $w^+ - w^-$ by $(-1)^\beta$, dividing by $2$ yields the $s'$ and $p'$ laws. Taking absolute
+values gives $|w'^+ - w'^-| = |\phi(x)|\,|w^+(u,\pi(x)) - w^-(u,\pi(x))|$, and subtracting from
+$w'^+ + w'^-$ gives~\eqref{eq:edroh_transport}. Since $\phi^\pm \ge 0$, $W \ge 0$ implies $W' \ge 0$.
+\end{proof}
+
+\begin{theorem}[Reversible ancilla tree realization and readout separation]\label{thm:toffoli_readout}
+Let $T$ be any rooted full binary tree on $n \ge 2$ leaves of depth $D(T)$ ($D(T) = L = \log_2 n$ for a
+balanced $2^L$-leaf tree) with $n-1$ internal nodes $v \in \mathrm{int}(T)$ and integer or real weights
+$\theta_v \in \mathbb{R}\setminus\{0\}$. Allocate $q = 2n - 1$ wires $(x,y) \in \mathbb{F}_2^n \times \mathbb{F}_2^{n-1}$
+initialized at $y = 0_{n-1}$.
+\begin{enumerate}[label=(\roman*),font=\upshape,leftmargin=2.2em,itemsep=2pt,topsep=4pt]
+\item Partitioning $\mathrm{int}(T)$ by bottom-up height $\ell \in \{1,\dots,D(T)\}$, each internal node
+$v$ with children $c_1, c_2$ executes a three-wire Toffoli involution
+$\pi_v(x,y) = (x, y \oplus (z_{c_1} z_{c_2}) e_v)$, where $z_j = x_j$ on leaves and $z_u = y_u$ on
+internal nodes. Gates within layer $\ell$ act on disjoint targets and commute, producing a depth-$D(T)$
+reversible permutation $C_T^{\mathrm{fwd}}$ mapping $|x, 0_{n-1}\rangle \mapsto |x, m_T(x)\rangle$ with
+$(m_T(x))_v = \prod_{j\in S_v} x_j$ reaching degree $n = 2^L$ at the root.
+\item Appending a middle readout layer $D_\theta$ controlled on $y$ followed by the reversed Toffoli
+layers $(C_T^{\mathrm{fwd}})^{-1}$ returns $y$ cleanly to $0_{n-1}$ at depth $2D(T) + d_{\mathrm{mid}} = O(\log n)$.
+Single-wire diagonal phase layers have $d_{\mathrm{mid}} = 1$ (total depth $2D(T)+1$), while $b$-bit
+reversible adder-accumulator trees have $d_{\mathrm{mid}} = O(\log n)$.
+\item Let $B = \sum_{v \in \mathrm{int}(T)} |\theta_v|$. The five readout models summarized in
+Table~\ref{tab:readout_models} separate mod-2 sign blindness (even weights invisible) from modular
+complex phase registers ($p > 2B$ signed versus $p > B$ per EDROH rail), $b$-bit accumulators, exact
+dual-rail amplitudes, and noisy physical shots.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Because every Toffoli target $y_v$ is distinct from its control wires $\{c_1,c_2\}$, flipping bit $y_v$
+twice restores $(x,y)$ identically, proving $\pi_v^2 = \mathrm{id}$. Bottom-up induction on $\ell$ gives
+$(m_T(x))_v = \prod_{j\in S_v} x_j$, and reversing the involution sequence returns $y$ to $0_{n-1}$.
+Theorem~\ref{thm:edroh_transport} applies directly across all $2D(T)$ Toffoli layers ($\phi \equiv 1 \in \mathbb{R}$)
+and all real amplitude layers (Models~R1 and~R4), preserving $\Delta_2 \equiv 0$. In Model~R2 with
+$p > 2$, $D_\theta^{(p)}|x,y\rangle = e^{2\pi i \sum_v \theta_v y_v / p}|x,y\rangle$ is diagonal unitary
+($|\phi|=1$ in Theorem~\ref{thm:mono_right}(iii)), producing single-path chart entries
+$K_{U_T}(u,x) = (-1)^{\langle u,0\rangle_2} e^{2\pi i f(x)/p}$ free of path interference cancellation.
+Its values lie in $[-B, B] \cap \mathbb{Z}$ of cardinality $2B+1$, embedding injectively into
+$\mathbb{Z}/p\mathbb{Z}$ iff $p > 2B$ (or $p > B$ per nonnegative EDROH rail $f^\pm \in [0,B]$),
+provided full complex phase readout $e^{2\pi i f(x)/p}$ is measured, since $\operatorname{Re}(K_{U_T}) = \cos(2\pi f/p)$
+identifies $+f$ with $-f$. In Model~R3, summing $n-1$ binary-weighted ancilla outputs into a $b$-bit
+register requires an $O(\log n)$-depth balanced reversible adder tree.
+\end{proof}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+  % Top panel: Reversible depth-(2L+1) Toffoli tree
+  \node[paneltitle,anchor=west] at (0,3.25) {A. Depth-$O(\log n)$ ancilla Toffoli realization on $q=2n-1$ wires ($n=4, L=2$)};
+  \draw[draw=inkblue!35,rounded corners=2pt,fill=inkblue!2] (-0.2,-0.15) rectangle (13.4,2.95);
+  \foreach \i/\lbl in {0/$x_0$,1/$x_1$,2/$x_2$,3/$x_3$,4/$y_4$,5/$y_5$,6/$y_6$} {
+    \pgfmathsetmacro{\yy}{2.55 - 0.38*\i}
+    \node[anchor=east,font=\footnotesize] at (0.55,\yy) {\lbl};
+    \draw[draw=inkblue!65,line width=.55pt] (0.65,\yy) -- (12.8,\yy);
+    \node[anchor=west,font=\footnotesize] at (12.85,\yy) {\lbl};
+  }
+  % Layer 1 Toffolis
+  \foreach \cA/\cB/\tg/\xx in {0/1/4/1.8, 2/3/5/2.8} {
+    \pgfmathsetmacro{\yA}{2.55 - 0.38*\cA}
+    \pgfmathsetmacro{\yB}{2.55 - 0.38*\cB}
+    \pgfmathsetmacro{\yT}{2.55 - 0.38*\tg}
+    \draw[draw=inkblue,line width=.7pt] (\xx,\yA) -- (\xx,\yT);
+    \fill[inkblue] (\xx,\yA) circle (1.6pt) (\xx,\yB) circle (1.6pt);
+    \draw[draw=inkblue,fill=white,line width=.7pt] (\xx,\yT) circle (3.5pt);
+    \draw[draw=inkblue,line width=.6pt] (\xx-0.12,\yT) -- (\xx+0.12,\yT) (\xx,\yT-0.12) -- (\xx,\yT+0.12);
+  }
+  % Layer 2 Toffoli
+  \pgfmathsetmacro{\yF}{2.55 - 0.38*4}
+  \pgfmathsetmacro{\yG}{2.55 - 0.38*5}
+  \pgfmathsetmacro{\yH}{2.55 - 0.38*6}
+  \draw[draw=inkblue,line width=.7pt] (4.0,\yF) -- (4.0,\yH);
+  \fill[inkblue] (4.0,\yF) circle (1.6pt) (4.0,\yG) circle (1.6pt);
+  \draw[draw=inkblue,fill=white,line width=.7pt] (4.0,\yH) circle (3.5pt);
+  \draw[draw=inkblue,line width=.6pt] (3.88,\yH) -- (4.12,\yH) (4.0,\yH-0.12) -- (4.0,\yH+0.12);
+  % Middle readout block
+  \node[native,minimum width=2.4cm,minimum height=1.25cm,annotation] at (6.7,0.65)
+    {$D_\theta$ on $y_4,y_5,y_6$\\$d_{\mathrm{mid}}=1$ (R1/R2)\\$O(\log n)$ (R3/R4)};
+  % Uncompute layers (reverse order)
+  \draw[draw=inkteal,line width=.7pt] (9.4,\yF) -- (9.4,\yH);
+  \fill[inkteal] (9.4,\yF) circle (1.6pt) (9.4,\yG) circle (1.6pt);
+  \draw[draw=inkteal,fill=white,line width=.7pt] (9.4,\yH) circle (3.5pt);
+  \draw[draw=inkteal,line width=.6pt] (9.28,\yH) -- (9.52,\yH) (9.4,\yH-0.12) -- (9.4,\yH+0.12);
+  \foreach \cA/\cB/\tg/\xx in {2/3/5/10.5, 0/1/4/11.5} {
+    \pgfmathsetmacro{\yA}{2.55 - 0.38*\cA}
+    \pgfmathsetmacro{\yB}{2.55 - 0.38*\cB}
+    \pgfmathsetmacro{\yT}{2.55 - 0.38*\tg}
+    \draw[draw=inkteal,line width=.7pt] (\xx,\yA) -- (\xx,\yT);
+    \fill[inkteal] (\xx,\yA) circle (1.6pt) (\xx,\yB) circle (1.6pt);
+    \draw[draw=inkteal,fill=white,line width=.7pt] (\xx,\yT) circle (3.5pt);
+    \draw[draw=inkteal,line width=.6pt] (\xx-0.12,\yT) -- (\xx+0.12,\yT) (\xx,\yT-0.12) -- (\xx,\yT+0.12);
+  }
+  \node[annotation,text=inkblue] at (2.8,-0.38) {$C_T^{\mathrm{fwd}}$ (depth $L$)};
+  \node[annotation,text=inkteal] at (10.5,-0.38) {$(C_T^{\mathrm{fwd}})^{-1}$ restores $y=0_{n-1}$};
+
+  % Bottom panel: EDROH defect transport pipeline
+  \node[paneltitle,anchor=west] at (0,-1.25) {B. Chart-native EDROH update for general real monomial gates $(\pi,\phi)$};
+  \node[frame,minimum width=2.8cm,minimum height=0.9cm,annotation] (s0) at (1.5,-2.15)
+    {Source cell\\$W(u,\pi(x))=(w^+,w^-)$};
+  \node[native,minimum width=3.1cm,minimum height=0.9cm,annotation] (s1) at (5.3,-2.15)
+    {Negation-free swap\\$J^{\langle u, x\oplus\pi(x)\rangle_2}$};
+  \node[native,minimum width=3.2cm,minimum height=0.9cm,annotation] (s2) at (9.2,-2.15)
+    {Monotone split\\$(\phi^+(x),\phi^-(x))\ge 0$};
+  \node[frame,minimum width=2.4cm,minimum height=0.9cm,annotation] (s3) at (12.5,-2.15)
+    {Updated cell\\$W'(u,x)\ge 0$};
+  \draw[flow] (s0) -- (s1);
+  \draw[flow] (s1) -- (s2);
+  \draw[flow] (s2) -- (s3);
+  \node[annotation,text=inkteal] at (6.8,-3.0)
+    {$\Delta_2(W'(u,x)) = |\phi(x)|\,\Delta_2(W(u,\pi(x))) \implies \Delta_2 \equiv 0$ whenever $|\phi(x)|=1$ and source is conflict-free};
+\end{tikzpicture}
+\caption{Reversible hierarchical ancilla realization (Theorem~\ref{thm:toffoli_readout}) paired with
+chart-native dual-rail EDROH defect transport (Theorem~\ref{thm:edroh_transport}). Within each level,
+Toffoli gates use distinct target ancillas and commute.}\label{fig:toffoli_edroh}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Comparison of readout models for degree-$n = 2^L$ hierarchical trees with total weight
+magnitude $B = \sum_{v \in \mathrm{int}(T)} |\theta_v|$.}\label{tab:readout_models}
+\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}L{.11\linewidth}L{.24\linewidth}L{.14\linewidth}L{.22\linewidth}Y@{}}
+\toprule
+Model & Observable & Middle depth & Signed threshold & Identifiability status \\
+\midrule
+R1 (Mod-2) & $(-1)^{f(x)\bmod 2}\in\{\pm 1\}$ & $d_{\mathrm{mid}}=1$ & Exact parity only & Incomplete: blind to even weights $\theta_v\in 2\mathbb{Z}$ \\
+R2 ($\mathbb{Z}/p\mathbb{Z}$) & Complex phase $e^{2\pi i f(x)/p}$ & $d_{\mathrm{mid}}=1$ & $p > 2B$ signed; $p > B$ EDROH & Complete via complex phase (not $\cos$ alone) \\
+R3 ($b$-bit) & Binary accumulator & $O(\log n)$ & $\lceil\log_2(2B+1)\rceil$ vs $\lceil\log_2(B+1)\rceil$ & Complete integer evaluation in $b$ bits/rail \\
+R4 (Exact) & Dual-rail $(f^{(s)},f^{(p)})$ & $O(\log n)$ & Real / rational arithmetic & Complete with Theorem~\ref{thm:edroh_transport} $\Delta_2\equiv 0$ \\
+R5 (Shots) & Bounded-range shots in $[0,B]$ & $O(\log n)$ & $\eta < \theta_{\min}/8$ (canonical) & Exact topology + $\varepsilon$-weights in $\mathrm{poly}(n)$ shots \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\FloatBarrier
+
+\section{Single-Rail Obstruction and EDROH Dual-Rail Recovery}\label{sec:edroh_trees}
+
+Let $T$ be a rooted tree on leaf set $[n]$ ($n \ge 2$) with internal weights
+$\theta_v \in \mathbb{R}\setminus\{0\}$. Denote by $\mathrm{LCA}_T(i,j)$ the lowest common ancestor
+of distinct leaves $i \ne j$, and write $w \succeq v$ when $w$ is an ancestor of $v$ (inclusive).
+Define the cumulative root-to-$v$ signed height $H_v := \sum_{w \succeq v} \theta_w$, corner vectors
+$\mathbf{1} = 1^n$, $-i = \mathbf{1} \oplus e_i$, and $-ij = \mathbf{1} \oplus e_i \oplus e_j$, and
+the four-point mixed difference
+\begin{equation}\label{eq:mixed_diff_def}
+ h(i, j) := f(\mathbf{1}) - f(-i) - f(-j) + f(-ij).
+\end{equation}
+
+\begin{lemma}[Mixed-difference LCA identity]\label{lem:mixed_diff}
+For every subset $S \subseteq [n]$ and distinct $i \ne j$, the monomial $m_S(x) = \prod_{k \in S} x_k$
+satisfies $m_S(\mathbf{1}) - m_S(-i) - m_S(-j) + m_S(-ij) = \mathbf{1}_{i \in S \wedge j \in S}$.
+By linearity over $v \in \mathrm{int}(T)$, $h(i, j) = \sum_{v \in \mathrm{int}(T):\, i,j \in S_v} \theta_v = H_{\mathrm{LCA}_T(i,j)}$.
+\end{lemma}
+\begin{proof}
+Evaluating $(m_S(\mathbf{1}), m_S(-i), m_S(-j), m_S(-ij))$ yields $(1,1,1,1)$ when $i,j \notin S$,
+$(1,0,1,0)$ when $i \in S$ and $j \notin S$, $(1,1,0,0)$ when $i \notin S$ and $j \in S$, and
+$(1,0,0,0)$ when $i,j \in S$. The alternating combination is $0$ in the first three cases and $1$ in
+the fourth. In any rooted tree $T$, $i,j \in S_v$ holds iff $v \succeq \mathrm{LCA}_T(i,j)$, summing
+to $H_{\mathrm{LCA}_T(i,j)}$.
+\end{proof}
+
+\begin{theorem}[Single-rail obstruction witnesses at $n=3$ and $n=4$]\label{thm:single_rail_fail}
+Allowing negative weights $\theta_v \in \mathbb{R}\setminus\{0\}$ causes single-rail centroid-edge
+insertion to fail in two minimal ways.
+\begin{enumerate}[label=(\roman*),font=\upshape,leftmargin=2.2em,itemsep=2pt,topsep=4pt]
+\item On $T_3 = ((0,1), 2)$ with $\theta_{\mathrm{root}} = +1$ and $\theta_{01} = -1$, heights satisfy
+$H_{\mathrm{root}} = 1$ and $H_{01} = 0$, giving $h(0,1) = 0 < 1 = h(0,2) = h(1,2)$. This violates
+the 3-point ultrametric condition $h(i,j) \ge \min(h(i,k), h(j,k))$, creates exact cancellation
+$h(0,1) = 0$, and forces single-rail centroid insertion to return $((0,2), 1)$.
+\item On $T_4 = (((0,1), 2), 3)$ with weights $(\theta_{\mathrm{root}}, \theta_{012}, \theta_{01}) = (+2, -1, +1)$,
+heights satisfy $H_{\mathrm{root}} = 2$, $H_{012} = 1$, and $H_{01} = 2$ (grandparent-root collision),
+yielding $h(0,3) = 2 > 1 = h(0,2) = H_{012}$ and misrouting leaf $3$ into $((0,(1,3)),2)$ with
+spurious zero weight $\hat\theta_{13} = 0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Direct evaluation using Lemma~\ref{lem:mixed_diff} yields $h(0,1) = 1 + (-1) = 0$ and
+$h(0,2) = h(1,2) = 1$ for $T_3$. Inserting leaf~$2$ into $(0,1)$ compares $h(2,0) = 1 > 0 = H_{01}$
+and branches into child~$0$, producing $((0,2),1)$. For $T_4$, $H_{012} = 2 - 1 = 1$ and
+$H_{01} = 1 + 1 = 2 = H_{\mathrm{root}}$. When inserting leaf~$3$ into $((0,1),2)$, testing at
+$v = \{0,1,2\}$ ($H_v = 1$, left representative~$0$) sees $h(3,0) = 2 > 1$, descending into $u = (0,1)$
+where $h(3,0) = 2 = H_u$ routes leaf~$3$ into right child~$1$, giving $((0,(1,3)),2)$ with
+$\hat\theta_{13} = H_{(1,3)} - H_{(0,1,3)} = 2 - 2 = 0$.
+\end{proof}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+  % Left: Single-rail breakdown at n=4
+  \draw[warn] (-0.15,-0.55) rectangle (6.45,4.05);
+  \node[paneltitle,text=inkochre,anchor=west] at (0.05,3.75) {A. Single-rail $H_v^{(p)}$ collision ($n=4$)};
+  \node[circle,draw=inkochre,fill=white,inner sep=1.5pt] (rL) at (1.55,3.05) {\small $r$};
+  \node[circle,draw=inkochre,fill=white,inner sep=1.5pt] (vL) at (1.05,2.20) {\small $v$};
+  \node[circle,draw=inkochre,fill=white,inner sep=1.5pt] (uL) at (0.65,1.35) {\small $u$};
+  \node (l0L) at (0.30,0.48) {$0$};
+  \node (l1L) at (1.00,0.48) {$1$};
+  \node (l2L) at (1.60,1.35) {$2$};
+  \node (l3L) at (2.25,2.20) {$3$};
+  \draw[inkochre,line width=.65pt] (rL)--(vL) (rL)--(l3L) (vL)--(uL) (vL)--(l2L) (uL)--(l0L) (uL)--(l1L);
+  \draw[inkochre!45,dotted,line width=.55pt] (rL) -- (2.95,3.05);
+  \draw[inkochre!45,dotted,line width=.55pt] (2.48,2.20) -- (2.95,2.20);
+  \draw[inkochre!45,dotted,line width=.55pt] (uL) -- (1.15,0.85) -- (2.95,0.85);
+  \node[annotation,anchor=west,text=inkochre] at (3.00,3.05) {$\theta_r=+2,\ H_r^{(p)}=2$};
+  \node[annotation,anchor=west,text=inkochre] at (3.00,2.20) {$\theta_v=-1,\ H_v^{(p)}=1$};
+  \node[annotation,anchor=west,text=inkochre] at (3.00,0.85) {$\theta_u=+1,\ H_u^{(p)}=2$};
+  \draw[flow,inkochre,dashed] (2.25,1.95) to[bend left=22] (0.83,1.25);
+  \node[annotation,font=\scriptsize,text=inkochre] at (3.15,-0.15) {Misroutes leaf $3$ into $((0,(1,3)),2)$ via $H_u^{(p)}=H_r^{(p)}$};
+
+  % Right: EDROH dual-rail rescue & CON localization
+  \draw[native] (6.95,-0.55) rectangle (13.55,4.05);
+  \node[paneltitle,text=inkteal,anchor=west] at (7.15,3.75) {B. EDROH dual-rail rescue \& $\Delta_2$ onset};
+  \node[circle,draw=inkteal,fill=white,inner sep=1.5pt] (rR) at (8.65,3.05) {\small $r$};
+  \node[circle,draw=inkteal,fill=white,inner sep=1.5pt] (vR) at (8.15,2.20) {\small $v$};
+  \node[circle,draw=inkteal,fill=white,inner sep=1.5pt] (uR) at (7.75,1.35) {\small $u$};
+  \node (l0R) at (7.40,0.48) {$0$};
+  \node (l1R) at (8.10,0.48) {$1$};
+  \node (l2R) at (8.70,1.35) {$2$};
+  \node (l3R) at (9.35,2.20) {$3$};
+  \draw[inkteal,line width=.65pt] (rR)--(vR) (rR)--(l3R) (vR)--(uR) (vR)--(l2R) (uR)--(l0R) (uR)--(l1R);
+  \draw[inkteal!45,dotted,line width=.55pt] (rR) -- (10.05,3.05);
+  \draw[inkteal!45,dotted,line width=.55pt] (9.58,2.20) -- (10.05,2.20);
+  \draw[inkteal!45,dotted,line width=.55pt] (uR) -- (8.25,0.85) -- (10.05,0.85);
+  \node[annotation,anchor=west,text=inkteal] at (10.10,3.05) {$H_r^{(s)}=2,\ \Delta_2=0$};
+  \node[annotation,anchor=west,text=inkteal] at (10.10,2.20) {$H_v^{(s)}=3,\ \Delta_2=2$};
+  \node[annotation,anchor=west,text=inkteal] at (10.10,0.85) {$H_u^{(s)}=4,\ \Delta_2=2$};
+  \draw[flow,inkteal] (9.35,2.45) to[bend right=18] (8.83,3.00);
+  \node[annotation,font=\scriptsize,text=inkteal] at (10.25,-0.15) {Strict $h^{(s)}$ recovery ($2<3$) + conflict onset at $v$};
+\end{tikzpicture}
+\caption{Minimal $n=4$ grandparent-root collision ($H_{01}^{(p)}=H_{\mathrm{root}}^{(p)}=2$) causing
+single-rail failure (A) versus strict monotonicity of EDROH support height $H_v^{(s)}$ and conflict
+onset localization via $\Delta_2(v)$ (B) (Theorems~\ref{thm:single_rail_fail} and~\ref{thm:edroh_rescue}).}\label{fig:single_vs_edroh}
+\end{figure}
+
+\begin{theorem}[EDROH dual-rail rescue, zero-extra-query weights, and conflict localization]\label{thm:edroh_rescue}
+Lift each internal weight $\theta_v \in \mathbb{R}\setminus\{0\}$ onto $\mathrm{Fix}(J)\oplus\mathrm{Flip}(J)$ via
+$(w_v^+, w_v^-) = (\max(\theta_v,0), \max(-\theta_v,0))$, producing dual-rail outputs
+\begin{equation}\label{eq:dual_rails}
+ f^{(s)}(x) = \sum_{v \in \mathrm{int}(T)} |\theta_v| \prod_{j\in S_v} x_j, \qquad
+ f^{(p)}(x) = \sum_{v \in \mathrm{int}(T)} \theta_v \prod_{j\in S_v} x_j,
+\end{equation}
+or equivalently nonnegative physical rails $f^\pm(x) = \frac{1}{2}(f^{(s)}(x) \pm f^{(p)}(x)) \ge 0$, where
+global negation is the swap $J(f^+,f^-) = (f^-,f^+)$. For every unknown $n$-leaf full binary tree
+$T$ ($n \ge 2$) with $\theta_v \in \mathbb{R}\setminus\{0\}$, three properties hold.
+\begin{enumerate}[label=(\roman*),font=\upshape,leftmargin=2.2em,itemsep=2pt,topsep=4pt]
+\item On the support rail, $h^{(s)}(i,j) = H_{\mathrm{LCA}_T(i,j)}^{(s)}$ obeys strict ancestor
+monotonicity $H_c^{(s)} > H_{\mathrm{parent}(c)}^{(s)}$ and satisfies the strict 3-point ultrametric
+property, meaning that for any distinct $i,j,k \in [n]$, the two smallest values among
+$(h^{(s)}(i,j), h^{(s)}(i,k), h^{(s)}(j,k))$ are equal and strictly less than the third.
+\item Adaptive centroid-edge insertion guided by $h^{(s)}$ recovers exact topology $T$ in at most
+\begin{equation}\label{eq:q_adapt_ub}
+ Q_{\mathrm{adapt}}(n) \le 1 + n + \sum_{k=1}^{n-1}\bigl(1 + \lceil\log_2(2k-1)\rceil\bigr) = n\log_2 n + O(n)
+\end{equation}
+dual-rail queries, simultaneously computing $H_v^{(p)} = h^{(p)}(i_v, j_v)$ at every internal node $v$
+and recovering all signed weights via $\theta_{\mathrm{root}} = H_{\mathrm{root}}^{(p)}$ and
+$\theta_v = H_v^{(p)} - H_{\mathrm{parent}(v)}^{(p)}$ using zero extra polarity queries.
+\item Writing $M_\pm(v) := \sum_{w \succeq v} w_w^\pm$, the node collision defect satisfies
+\begin{equation}\label{eq:node_con}
+ \Delta_2(v) := H_v^{(s)} - |H_v^{(p)}| = 2\min\bigl(M_+(v), M_-(v)\bigr) = 2\Delta_0^{(2)}(v) \ge 0.
+\end{equation}
+Thus $\Delta_2(v) > 0$ holds iff the root-to-$v$ path contains conflicting signs, $\Delta_2$ is
+nondecreasing along every root-to-leaf path, and the minimal nodes with $\Delta_2(v) > 0$ localize
+every conflict onset.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part~(i) follows directly from Lemma~\ref{lem:mixed_diff} applied to $f^{(s)}$ since $|\theta_v| > 0$
+everywhere. For~(ii), query $f(\mathbf{1})$ once and $f(-i)$ for all $i \in [n]$ ($1+n$ queries).
+Suppose $T_k$ is the reconstructed tree on leaves $\{0,\dots,k-1\}$ ($1 \le k \le n-1$), carrying
+$2k-1$ insertion edges ($2k-2$ tree edges plus one virtual edge above the root). Given any connected
+candidate edge set $C \subseteq E(T_k)$ of size $|C| \ge 2$, walking down $T_k$ to the deepest internal
+vertex $v^*$ whose subtree contains at least $\lfloor |C|/2 \rfloor + 1$ edges of $C$ guarantees that
+both child edge counts $|C_L|$ and $|C_R|$ are at most $\lfloor |C|/2 \rfloor \le \lceil |C|/2 \rceil$,
+while the parent branch count satisfies $(|C| - \mathrm{sz}(v^*)) + 1 \le |C| - \lfloor |C|/2 \rfloor = \lceil |C|/2 \rceil$.
+Testing $h^{(s)}(x, j_L)$ for a leaf $j_L$ in $v^*$'s left subtree via $f(-xj_L)$ compares against
+$H_{v^*}^{(s)}$ ($h^{(s)} > H_{v^*}^{(s)} \implies C_L$, $h^{(s)} = H_{v^*}^{(s)} \implies C_R$,
+$h^{(s)} < H_{v^*}^{(s)} \implies C_P$). At most $\lceil\log_2(2k-1)\rceil$ queries isolate a single
+insertion edge $e=(p,u)$, and one final query $f(-x r_u)$ against a leaf $r_u$ under $u$ evaluates
+$(H_w^{(s)}, H_w^{(p)}) = h(x, r_u)$ for the new internal node $w$ splitting $e$. Summing over
+$k=1,\dots,n-1$ proves~\eqref{eq:q_adapt_ub}, and since every internal node obtains $H_w^{(p)}$ at
+creation time, subtracting the parent's $H_{\mathrm{parent}(w)}^{(p)}$ recovers all signed weights
+with zero extra queries. Part~(iii) follows from $H_v^{(s)} = M_+(v) + M_-(v)$ and
+$H_v^{(p)} = M_+(v) - M_-(v)$ together with monotonicity of $M_\pm$ down root-to-leaf paths.
+\end{proof}
+
+\begin{theorem}[Scope extensions to arbitrary fan-in trees and literal negation]\label{thm:scope_ext}
+\leavevmode
+\begin{enumerate}[label=(\roman*),font=\upshape,leftmargin=2.2em,itemsep=2pt,topsep=4pt]
+\item Let $T$ be any rooted tree on $[n]$ with internal weights $\theta_v \in \mathbb{R}\setminus\{0\}$.
+Internal fan-in at least $2$ at every node is necessary and sufficient for monomial identifiability
+(a fan-in-$1$ node $v$ shares $S_v = S_c$ with its unique child). Under fan-in at least $2$,
+Lemma~\ref{lem:mixed_diff} and Theorem~\ref{thm:edroh_rescue}(i),(iii) hold verbatim, yielding
+$1 + n + \binom{n}{2}$ all-pairs recovery. Pairwise mixed-difference queries alone require $\Theta(d)$
+queries to distinguish $d$ children ($\Omega(n^2)$ on stars). Under general Boolean subset probes
+when inserting leaf $x = k$ into $L_k = \{0,\dots,k-1\}$ with uninserted leaves
+$W_{\mathrm{rem}} = \{k+1,\dots,n-1\}$, define the baseline-subtracted double difference
+\begin{equation}\label{eq:gx_probe}
+ g_x(U) := \bigl[f^{(s)}(\mathbf{1}_{U \cup W_{\mathrm{rem}} \cup \{x\}}) - f^{(s)}(\mathbf{1}_{U \cup W_{\mathrm{rem}}})\bigr]
+         - \bigl[f^{(s)}(\mathbf{1}_{W_{\mathrm{rem}} \cup \{x\}}) - f^{(s)}(\mathbf{1}_{W_{\mathrm{rem}}})\bigr].
+\end{equation}
+Then $g_x(U) = \sum_{w \in \mathrm{int}(T):\, x \in S_w,\, \emptyset \ne S_w \cap L_k \subseteq U} |\theta_w|$,
+requiring two evaluations per subset probe once the $W_{\mathrm{rem}}$ baseline is cached for leaf~$x$.
+At any active centroid $u$ with children $c_1,\dots,c_d$ ($d \ge 2$), $h^{(s)}(x, j_1)$ separates
+$< H_u^{(s)}$ (collapse $u$ into its parent branch) and $> H_u^{(s)}$ ($c_1$). Whenever
+$h^{(s)}(x, j_1) = H_u^{(s)}$, any union $U = \bigcup_{r \in B} S_{c_r}$ with nonempty
+$B \subseteq \{2,\dots,d\}$ omits $c_1$, so $g_x(U) > 0$ holds iff $x$ grafts inside or onto
+edge $(u, c_r)$ for some $r \in B$. Testing $B = \{2,\dots,d\}$, applying $1/3$--$2/3$
+weight-balanced binary search on $\{c_2,\dots,c_d\}$, and comparing $h^{(s)}(x, j_{c_r}) < H_{c_r}^{(s)}$
+distinguishes adding a $(d+1)$-th child of $u$, splitting edge $(u, c_r)$, or descending into $c_r$,
+achieving $O(n\log n)$ total adaptive queries across all fan-in $\ge 2$ signed trees.
+\item Let $f_\alpha(x) = \sum_{v \in \mathrm{int}(T)} \theta_v \prod_{j\in S_v}(x_j \oplus \alpha_j)$ for
+literal negation mask $\alpha \in \{0,1\}^n$. When $\alpha$ is known, shifting the probe corner to
+$\bar\alpha := \mathbf{1}\oplus\alpha$ satisfies $f_\alpha(\bar\alpha \oplus z) = f_0(\mathbf{1}\oplus z)$
+identically and preserves Theorem~\ref{thm:edroh_rescue}. When $\alpha$ is unknown, distinct single-node
+degree-$n$ stars $\theta_r \prod_{j=1}^n (x_j \oplus \alpha_j)$ vanish on all inputs except
+$x = \bar\alpha$, forcing at least $2^n - 1$ deterministic queries.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For~(i), if $w \in \mathrm{int}(T)$ satisfies $S_w \cap L_k = \emptyset$, then $S_w \setminus \{x\} \subseteq W_{\mathrm{rem}}$
+causes both bracketed differences in~\eqref{eq:gx_probe} to cancel $w$ identically. If
+$S_w \cap L_k \ne \emptyset$ and $x \in S_w$, $w$ activates inside $U \cup W_{\mathrm{rem}}$ iff
+$S_w \cap L_k \subseteq U$. Because $B \subseteq \{2,\dots,d\}$ omits $S_{c_1} \ne \emptyset$, every
+ancestor $w \succeq u$ satisfies $S_{c_1} \subseteq S_w \cap L_k \not\subseteq U$ and cancels, while
+any node strictly inside $c_{r'}$ ($r' \notin B$) is disjoint from $U$. Thus $g_x(U) > 0$ iff $x$ enters
+some $c_r$ ($r \in B$) or splits edge $(u, c_r)$. Notice that naive unpadded probes
+$f^{(s)}(\mathbf{1}_{U \cup \{x\}}) - f^{(s)}(\mathbf{1}_U)$ fail on $T=(0,1,(2,3,4))$ at $L_3, x=3$,
+and unsubtracted $W_{\mathrm{rem}}$ padding fails on $T'=(0,1,(2,3))$ at $L_2, x=2$ by firing via
+$|\theta_{23}|$ on both $\{0\}$ and $\{1\}$. Under $1/3$--$2/3$ splitting of child edge counts $w_r$,
+either a heavy child $w_r > W_{\mathrm{cur}}/3$ is tested directly or a prefix has weight in
+$[W_{\mathrm{cur}}/3, 2W_{\mathrm{cur}}/3]$, halting in at most $1 + \log_{3/2}(m_t/w_r)$ probes and
+telescoping over centroid steps to $O(\log k)$ queries per leaf $x=k$. Comparing $h^{(s)}(x,j_{c_r})$
+against $H_{c_r}^{(s)}$ ($<$ splits edge $(u, c_r)$, $\ge$ descends into $c_r$) completes the
+step. Part~(ii) follows directly from $(z_j \oplus 1 \oplus \alpha_j) \oplus \alpha_j = z_j \oplus 1$
+and single-spike disjointness of unknown-$\alpha$ stars.
+\end{proof}
+
+\section{Minimax Sample and Query Complexity}\label{sec:minimax}
+
+\begin{theorem}[Passive uniform IID sample complexity]\label{thm:passive_lb}
+Let $J \ge 1$ samples $X_1,\dots,X_J$ be drawn i.i.d.\ uniformly from $\{0,1\}^n$. For any tree
+topology $T$ on $[n]$, setting $\theta^{(1)}_v = \theta^{(2)}_v = 1$ for $v \ne \mathrm{root}$,
+$\theta^{(1)}_{\mathrm{root}} = 1$, and $\theta^{(2)}_{\mathrm{root}} = 2$ ensures that every
+estimator $\hat f$ satisfies
+\[
+ \max_{i\in\{1,2\}} \mathbb{P}\bigl[\hat f\bigl((X_t, f^{(s)}_i(X_t), f^{(p)}_i(X_t))_{t=1}^J\bigr) \ne f_i\bigr]
+ \ge \frac{1}{2}(1 - 2^{-n})^J.
+\]
+Achieving error probability at most $\delta < 1/2$ requires
+$J \ge (2^n - 1)\ln\frac{1}{2\delta} = \Omega(2^n)$ samples.
+\end{theorem}
+\begin{proof}
+Since $\prod_{j=1}^n x_j = 0$ for every $x \in \{0,1\}^n \setminus \{\mathbf{1}\}$, $f^{(s)}_1, f^{(p)}_1$
+and $f^{(s)}_2, f^{(p)}_2$ agree identically outside $\mathbf{1}$. On the event
+$\{\mathbf{1} \notin \{X_1,\dots,X_J\}\}$ of probability $(1 - 2^{-n})^J$, the transcript distribution
+is identical under both hypotheses, forcing conditional Bayes error at least $1/2$. Applying
+$-\ln(1 - 2^{-n}) \le \frac{2^{-n}}{1 - 2^{-n}}$ yields $J \ge (2^n - 1)\ln\frac{1}{2\delta}$.
+\end{proof}
+
+\begin{theorem}[Adaptive information-theoretic lower bounds and constant ratios]\label{thm:adaptive_lb}
+Let $B_n$ denote the number of rooted labeled full binary trees on $n \ge 2$ leaves.
+\begin{enumerate}[label=(\roman*),font=\upshape,leftmargin=2.2em,itemsep=2pt,topsep=4pt]
+\item $B_n = (2n - 3)!! = \prod_{k=1}^{n-1}(2k - 1) = \frac{(2n-2)!}{2^{n-1}(n-1)!}$, satisfying
+$\log_2 B_n = n\log_2 n - (\log_2 e - 1)n + O(\log n)$.
+\item Any adaptive algorithm distinguishing all $B_n$ topologies via ternary comparisons
+(such as 3-way LCA branching) has worst-case depth $Q_{\mathrm{3\text{-}way}}(n)$ satisfying
+$3^Q \ge B_n$, hence
+\[
+ Q_{\mathrm{3\text{-}way}}(n) \ge \lceil\log_3((2n-3)!!)\rceil = \frac{1}{\log_2 3}\,n\log_2 n - O(n).
+\]
+Against Theorem~\ref{thm:edroh_rescue}(ii)'s upper bound $Q_{\mathrm{adapt}}(n) = n\log_2 n + O(n)$,
+the exact asymptotic constant ratio is $\log_2 3 \approx 1.58496$, while against binary comparison
+oracles ($2^Q \ge B_n$) the asymptotic ratio is $1$.
+\item Restricting internal weights to nonzero integers in $[-W, W]\setminus\{0\}$ yields
+$B_n(2W)^{n-1}$ distinct multilinear functions, forcing any adaptive oracle returning $b$ bits per
+query to make at least
+\[
+ Q_{\mathrm{bit}}(n, W, b) \ge \left\lceil \frac{\log_2((2n-3)!!) + (n-1)\log_2(2W)}{b} \right\rceil
+\]
+queries ($\Omega((n\log n)/b)$ for bounded precision $b = O(1)$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Inserting leaf $k+1$ into each of the $2k-1$ candidate edges of any $k$-leaf full binary tree yields
+$2k-1$ distinct $(k+1)$-leaf trees, with leaf deletion and degree-2 suppression providing the unique
+inverse, so $B_{k+1} = (2k-1)B_k$ and $B_n = (2n-3)!!$. Stirling's formula on
+$(2n-2)! / (2^{n-1}(n-1)!)$ gives $\log_2 B_n = n\log_2 n - (\log_2 e - 1)n + O(\log n)$. A ternary
+decision tree of depth $Q$ reaches at most $3^Q$ leaves, giving $3^Q \ge B_n$ and ratio
+$(n\log_2 n)/(\log_3 2 \cdot n\log_2 n) = \log_2 3$. In~(iii), distinct full binary trees produce
+distinct collections of internal leaf subsets $S_v$ of size at least $2$, so all $B_n(2W)^{n-1}$
+polynomials are distinct, forcing $2^{bQ} \ge B_n (2W)^{n-1}$.
+\end{proof}
+
+\begin{theorem}[Three-regime predetermined point-evaluation complexity]\label{thm:nonadapt_trichotomy}
+Let $X \subseteq \{0,1\}^n$ be any predetermined query set recovering $(T, \theta)$ uniquely from
+$f|_X$ (or $(f^{(s)}, f^{(p)})|_X$).
+\begin{enumerate}[label=(\roman*),font=\upshape,leftmargin=2.2em,itemsep=2pt,topsep=4pt]
+\item \textbf{Single-rail signed ($n \ge 4$).} Exact predetermined minimax complexity is
+\[
+ Q_{\mathrm{nonadapt}}^{\mathrm{signed}}(n) = 1 + n + \binom{n}{2} = \frac{n^2 + n + 2}{2} = \Theta(n^2),
+\]
+while $Q_{\mathrm{nonadapt}}^{\mathrm{signed}}(3) = 4$.
+\item \textbf{Positive weight-restricted ($|x| \ge n-2$).} Any predetermined
+$X \subseteq \{x \in \{0,1\}^n : |x| \ge n-2\}$ recovering unit-weight positive trees satisfies
+\[
+ Q_{\mathrm{nonadapt}}^{+, \ge n-2}(n) \ge 1 + n + \binom{n}{2} - \mathrm{ex}(n, C_4) = \frac{1}{2}n^2 - O(n^{3/2}).
+\]
+\item \textbf{Unrestricted positive and EDROH ($X \subseteq \{0,1\}^n$).} Strict positivity blocks
+crossing-pair singletons. At $n=4$, $\mathrm{base}_4 = \{1111,1110,1101,1011,0111\}$ remains forced
+and all $11$ extensions $\mathrm{base}_4 \cup \{z\}$ fail Farkas separation ($Q=6$ impossible), yet
+$Q = 7 < 11$ separates all $15$ topologies at $n=4$ and $Q = 11 < 16$ separates all $105$
+topologies at $n=5$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For~(i), evaluating $\{\mathbf{1}\} \cup \{-c\} \cup \{-cd\}$ determines all $h(i,j)$. Under
+$\theta_v \ne 0$, a pair $\{a,b\}$ is a sibling cherry iff $h(a,z) = h(b,z)$ for all
+$z \notin \{a,b\}$. Necessity is immediate from $\mathrm{LCA}_T(a,z)=\mathrm{LCA}_T(b,z)$, while if
+$w = \mathrm{LCA}_T(a,b)$ separates $a \in S_{v_a}$ and $b \in S_{v_b}$ with internal $v_a$, picking
+$z \in S_{v_a}$ from the other child of $v_a$ gives $h(a,z) = H_w + \theta_{v_a} \ne H_w = h(b,z)$.
+Iterative cherry merging recovers $T$ and $\theta$ in $1+n+\binom{n}{2}$ queries. At $n=3$,
+$X_3 = \{111,110,101,011\}$ separates all $3$ trees because $\mathbf{1}$ fixes $\theta_r + \theta_{ab}$
+and one of $(110,101,011)$ is nonzero ($\theta_{ab}$). Conversely, for $n \ge 4$, $\mathbf{1} \in X$
+is forced by shifting $\theta_{\mathrm{root}}$. Each $-c \in X$ is forced on $(T_{[n]\setminus\{c\}}, c)$
+with all other weights $1$ by shifting $(\theta_{\mathrm{root}}, \theta_{[n]\setminus\{c\}})$ from
+$(1,2)$ to $(2,1)$, keeping weights nonzero and giving $f_{T_1}-f_{T_2} = -\mathbf{1}_{\{-c\}}$. For
+each $\{c,d\}$ with $S = [n]\setminus\{c,d\}$ ($|S| \ge 2$), choosing $T_1 = ((T_S,c),d)$ with
+weights $(1,+1,1)$ on $([n], [n]\setminus\{d\}, S)$ and $T_2 = ((T_S,d),c)$ with weights $(2,-1,2)$ on
+$([n], [n]\setminus\{c\}, S)$ produces identically on $\{0,1\}^n$
+\begin{equation}\label{eq:neg_cd_singleton}
+ f_{T_1}(x) - f_{T_2}(x) = -x_{[n]} + x_{[n]\setminus\{d\}} + x_{[n]\setminus\{c\}} - x_S
+ = -\Bigl(\prod_{j\in S} x_j\Bigr)(1-x_c)(1-x_d) = -\mathbf{1}_{\{x = -cd\}},
+\end{equation}
+forcing $-cd \in X$ for every pair $\{c,d\}$. At $n=3$, $|S|=1$ has no internal node, leaving $Q=4$.
+
+For~(ii), the same $(1,2) \to (2,1)$ positive weight shifts force $\mathbf{1}$ and every $-c$. If the
+complement of the queried weight-$(n-2)$ pairs contains a $4$-cycle $\{ab, bd, dc, ca\}$ on distinct
+leaves $\{a,b,c,d\}$, then unit-weight trees $T_1 = (T_{\mathrm{rest}}, ((a,b),(c,d)))$ and
+$T_2 = (T_{\mathrm{rest}}, ((a,c),(b,d)))$ have difference
+$x_{\mathrm{rest}}(x_a x_b + x_c x_d - x_a x_c - x_b x_d) = x_{\mathrm{rest}}(x_a - x_d)(x_b - x_c)$,
+which vanishes on $\mathbf{1}$, all $-i$, and all $-ij$ except the $4$-cycle edges. Applying the
+K\H{o}v\'ari--S\'os--Tur\'an bound $\mathrm{ex}(n, C_4) \le \frac{n}{4}(1+\sqrt{4n-3})$~\cite{KovariSosTuran1954}
+yields $|X| \ge \frac{1}{2}n^2 - O(n^{3/2})$. For~(iii), exact positive weights cannot replicate
+opposite signs on the crossing size-$(n-1)$ monomials $[n]\setminus\{c\}$ and $[n]\setminus\{d\}$
+inside a single tree, and exact Stiemke/Farkas feasibility checks over all tree pairs establish exact
+separation at $n=4$ ($Q=7 < 11$, all $11$ size-6 completions of forced $\mathrm{base}_4$ collide) and
+$n=5$ ($Q=11 < 16$).
+\end{proof}
+
+\section{Noise Stability and Physical Shot Complexity}\label{sec:noise}
+
+Suppose every physical circuit query returns noisy dual-rail estimates satisfying
+$|\hat f^{(s)}(x) - f^{(s)}(x)| \le \eta$ and $|\hat f^{(p)}(x) - f^{(p)}(x)| \le \eta$, and write
+$\theta_{\min} := \min_{v \in \mathrm{int}(T)} |\theta_v|$.
+
+\begin{theorem}[Noise stability and canonical left-representative anchoring]\label{thm:noise_stab}
+\leavevmode
+\begin{enumerate}[label=(\roman*),font=\upshape,leftmargin=2.2em,itemsep=2pt,topsep=4pt]
+\item Under independent unshared four-point mixed differences, $|\hat h^{(s)}(i,j) - h^{(s)}(i,j)| \le 4\eta$,
+and centroid insertion with tie tolerance $\tau = 8\eta$ recovers exact topology $T$ whenever
+$\theta_{\min} > 16\eta$, with signed weight errors $|\hat\theta_v - \theta_v| \le 8\eta$
+($|\hat\theta_{\mathrm{root}} - \theta_{\mathrm{root}}| \le 4\eta$). The constant $16\eta$ is sharp
+under unshared estimators, because at $n=3$ with $\theta_r = \theta_{01} = 16\eta$, comparing $((0,1),2)$ and
+$((0,2),1)$ admits worst-case $\pm 4\eta$ perturbations hitting $(32\eta - 4\eta) - (16\eta + 4\eta) = 8\eta$.
+\item Caching $\hat f^{(s)}(\mathbf{1})$ cancels $\hat f^{(s)}(\mathbf{1})$ in comparisons, tightening
+the threshold to $\theta_{\min} > 12\eta$ ($\tau = 6\eta$). Maintaining the canonical
+left-representative invariant $\mathrm{rep}[w] = \mathrm{rep}[\mathrm{left}[w]]$ ensures every internal
+node $v$ was measured at creation time against its own left representative $j_L(v)$, canceling
+$\hat f^{(s)}(-j_L(v))$ identically in
+\begin{equation}\label{eq:canon_cancel}
+ \hat h^{(s)}(x, j_L(v)) - \hat H_v^{(s)}
+ = \bigl(-\hat f^{(s)}(-x) + \hat f^{(s)}(-x j_L)\bigr)
+ - \bigl(-\hat f^{(s)}(-j_R) + \hat f^{(s)}(-j_L j_R)\bigr).
+\end{equation}
+Only four noisy evaluations remain, bounding comparison error by $4\eta$ and strictly tightening exact
+topology recovery to $\theta_{\min} > 8\eta$ with tolerance $\tau = 4\eta$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Under unshared four-point mixed differences, triangle inequality gives
+$|(\hat h^{(s)}(x,j) - \hat H_v^{(s)}) - (h^{(s)}(x,j) - H_v^{(s)})| \le 8\eta$. Equal heights stay
+within $[-8\eta, 8\eta]$, while unequal heights differ by at least $|\theta_{\min}| > 16\eta$, keeping
+magnitude strictly above $8\eta$ with preserved sign. Weight differences
+$\hat\theta_v = \hat H_v^{(p)} - \hat H_{\mathrm{parent}(v)}^{(p)}$ incur at most $4\eta + 4\eta = 8\eta$
+error. In~(ii), expanding $\hat h^{(s)}(x, j_L(v)) - \hat h^{(s)}(j_L(v), j_R(v))$ cancels both
+$\hat f^{(s)}(\mathbf{1})$ and $\hat f^{(s)}(-j_L(v))$ algebraically whenever
+$\mathrm{rep}[v] = \mathrm{rep}[\mathrm{left}[v]] = j_L(v)$, reducing the comparison perturbation to
+four independent $\eta$-bounded terms in~\eqref{eq:canon_cancel}. Since leaf edge splits always insert
+the new leaf on the right child, $\mathrm{rep}[w] = \mathrm{rep}[u] = \mathrm{rep}[\mathrm{left}[w]]$
+remains invariant throughout insertion.
+\end{proof}
+
+\begin{theorem}[Physical Hoeffding Weyl shot complexity]\label{thm:shot_complexity}
+Let $T$ have total absolute weight $B = \sum_{v \in \mathrm{int}(T)} |\theta_v|$ and minimum weight
+$\theta_{\min} > 0$. Fix target weight accuracy $\varepsilon > 0$ and failure probability
+$\delta \in (0,1)$, and select $\eta < \min(\theta_{\min}/C, \varepsilon/8)$ ($C = 8$ canonical,
+$C = 16$ unshared). At each of the $Q(n) \le 1 + n + \sum_{k=1}^{n-1}(1+\lceil\log_2(2k-1)\rceil)$
+queried points, estimating physical dual rails $f^\pm(x) \in [0, B]$ via $m_{\mathrm{shot}}$ independent
+bounded measurements per rail yields $|\hat f^{(s,p)} - f^{(s,p)}| \le \eta$ everywhere, exact
+topology recovery, and $|\hat\theta_v - \theta_v| \le \varepsilon$ with probability at least $1 - \delta$
+for
+\begin{equation}\label{eq:shot_count}
+ m_{\mathrm{shot}} = \left\lceil \frac{2 B^2}{\eta^2}\ln\frac{4 Q(n)}{\delta} \right\rceil,
+ \qquad
+ N_{\mathrm{shot}} = 2 Q(n) m_{\mathrm{shot}}
+ = O\left(\frac{B^2}{\min(\theta_{\min}^2, \varepsilon^2)}\, n\log n \log\frac{n\log n}{\delta}\right)
+\end{equation}
+total physical shots. Under $\sigma^2$-sub-Gaussian measurement noise, replacing $B^2/4$ with $\sigma^2$
+yields $m_{\mathrm{shot}} = \lceil (8\sigma^2/\eta^2)\ln(4Q(n)/\delta)\rceil$.
+\end{theorem}
+\begin{proof}
+Setting target per-rail error $|\hat f^\pm(x) - f^\pm(x)| \le \eta/2$ yields
+$|\hat f^{(s)}(x) - f^{(s)}(x)| \le \eta$ and $|\hat f^{(p)}(x) - f^{(p)}(x)| \le \eta$ via
+$\hat f^{(s,p)} = \hat f^+ \pm \hat f^-$. By Hoeffding's inequality~\cite{Hoeffding1963} on $m_{\mathrm{shot}}$
+independent $[0,B]$-bounded variables, each of the $2Q(n)$ rail estimates exceeds $\eta/2$ with
+probability at most $2\exp(-2 m_{\mathrm{shot}}(\eta/2)^2 / B^2) = 2\exp(-m_{\mathrm{shot}}\eta^2/(2B^2))$.
+A union bound over all $2Q(n)$ rails bounds failure probability by
+$4Q(n)\exp(-m_{\mathrm{shot}}\eta^2/(2B^2)) \le \delta$, yielding~\eqref{eq:shot_count} and invoking
+Theorem~\ref{thm:noise_stab}.
+\end{proof}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+  % Top panel: Regime separation summary
+  \node[paneltitle,anchor=west] at (0,3.12) {A. Sample and query complexity regimes across degree-$n = 2^L$ tree learning};
+  \draw[frame] (-0.15,1.02) rectangle (13.65,2.78);
+  \node[warn,minimum width=2.75cm,minimum height=1.18cm,annotation,inner sep=3pt] (r0) at (1.40,1.90)
+    {Passive uniform IID\\$\Omega(2^n)$ samples\\$\ge 2^{255}$ at $n=256$};
+  \node[warn,minimum width=2.85cm,minimum height=1.18cm,annotation,inner sep=3pt] (r1) at (4.55,1.90)
+    {Signed non-adaptive\\$1 + n + \binom{n}{2}$ exact\\$-\mathbf{1}_{\{-cd\}}$ ($n\ge 4$)};
+  \node[native,minimum width=3.65cm,minimum height=1.18cm,annotation,inner sep=3pt] (r2) at (8.18,1.90)
+    {Physical EDROH shots\\$O(B^2 \theta_{\min}^{-2} n\log n \log\frac{n}{\delta})$\\$1.023\times 10^{13}$ at $n=256$};
+  \node[native,minimum width=2.85cm,minimum height=1.18cm,annotation,inner sep=3pt] (r3) at (11.88,1.90)
+    {Adaptive dual-rail\\$n\log_2 n + O(n)$ queries\\$1{,}332$ at $n=256$};
+  \draw[flow] (r0) -- (r1);
+  \draw[flow] (r1) -- (r2);
+  \draw[flow] (r2) -- (r3);
+
+  % Bottom panel: Canonical left-representative anchoring cancellation
+  \node[paneltitle,anchor=west] at (0,0.45) {B. Canonical left-representative anchoring ($\mathrm{rep}[w]=\mathrm{rep}[\mathrm{left}[w]]$, $16\eta \to 12\eta \to 8\eta$)};
+  \draw[native] (-0.15,-2.10) rectangle (13.65,0.12);
+  \node[frame,minimum width=3.15cm,minimum height=0.98cm,annotation] (c0) at (1.70,-0.75)
+    {Unshared 4-pt pairs\\$|\hat h^{(s)} - h^{(s)}| \le 4\eta$\\$\theta_{\min} > 16\eta$ (sharp)};
+  \node[native,minimum width=3.25cm,minimum height=0.98cm,annotation] (c1) at (5.75,-0.75)
+    {Cached $\hat f^{(s)}(\mathbf{1})$\\Cancels $\hat f^{(s)}(\mathbf{1})$ term\\$\theta_{\min} > 12\eta$ ($\tau = 6\eta$)};
+  \node[native,minimum width=4.65cm,minimum height=1.12cm,annotation] (c2) at (10.75,-0.75)
+    {Canonical anchor $j_L(v)$\\Cancels both $\hat f^{(s)}(\mathbf{1})$ and $\hat f^{(s)}(-j_L)$\\4 noisy terms left, $\theta_{\min} > 8\eta$};
+  \draw[flow] (c0) -- (c1);
+  \draw[flow] (c1) -- (c2);
+  \node[annotation,text=inkteal] at (6.75,-1.70)
+    {Equation~\eqref{eq:canon_cancel} leaves $\hat h^{(s)}(x, j_L) - \hat H_v^{(s)} = (-\hat f(-x) + \hat f(-xj_L)) - (-\hat f(-j_R) + \hat f(-j_L j_R))$};
+\end{tikzpicture}
+\caption{Complexity separation across learning models (A) and canonical left-representative anchoring
+cancellation tightening additive noise stability from $16\eta$ to $8\eta$ (B) (Theorems~\ref{thm:noise_stab}
+and~\ref{thm:shot_complexity}).}\label{fig:complexity_anchor}
+\end{figure}
+\FloatBarrier
+
+\section{Implementation, Formal Verification, and Exact Replays}\label{sec:impl}
+
+The Lean~4 kernel development in \id{lean/treeweyl/} compiles under the
+\texttt{leanprover/lean4:v4.35.0} core toolchain with zero external dependencies, zero \id{mathlib}, zero \id{sorry},
+zero \id{native_decide}, and zero \id{Classical.choice}. Every audited declaration lies strictly
+within the axiom ceiling \id{[propext, Quot.sound]}. Among \textbf{113} declarations recorded in
+\id{axcheck.log} across four modules (\id{MonomialWeyl} with 28, \id{TreeMixedDiff} with 44,
+\id{ReadoutAndLiteral} with 18, and \id{BoundsAndGTree} with 23), \textbf{42} are strictly axiom-free
+(\id{0}), \textbf{20} depend solely on \id{[propext]} (\id{P}), and \textbf{51} depend on
+\id{[propext, Quot.sound]} (\id{PQ}). Table~\ref{tab:lean_crosswalk} maps each theorem in
+Sections~\ref{sec:mono}--\ref{sec:noise} to its verified Lean declarations and states the text-proved
+clauses explicitly.
+
+\begin{table}[!htbp]
+\centering
+\caption{Theorem-to-Lean crosswalk in \texttt{lean/treeweyl/TreeWeyl/} and axiom profile where
+\texttt{0} denotes axiom-free, \texttt{P} denotes \texttt{[propext]}, and \texttt{PQ} denotes
+\texttt{[propext, Quot.sound]}. Every audited theorem uses zero \texttt{Classical.choice}, zero
+\texttt{sorry}, and zero \texttt{native\_decide}.}\label{tab:lean_crosswalk}
+\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}L{.19\linewidth}L{.19\linewidth}YL{.06\linewidth}@{}}
+\toprule
+Claim & Module & Lean declaration(s) & Ax. \\
+\midrule
+Thm.~\ref{thm:mono_right}(i)--(iii) & \textsf{MonomialWeyl} & \id{weylChart_mono_right_all_q}, \id{weylChart_mono_word_all_q}, \id{mono_reversible_orthog_all_q} & P \\
+Thm.~\ref{thm:edroh_transport} transport &  & \id{edroh_mono_defect_transport_all_q} & PQ \\
+Thm.~\ref{thm:toffoli_readout}(i) CCX &  & \id{toffoli_invol_and_weyl_all_q} & P \\
+\addlinespace[2pt]
+Lem.~\ref{lem:mixed_diff} binary LCA & \textsf{TreeMixedDiff} & \id{mixedDiff_evalWith_eq_lcaSum} & PQ \\
+Thm.~\ref{thm:single_rail_fail}(i)--(ii) &  & \id{single_rail_n3_witness}, \id{single_rail_n4_height_collision} & 0 \\
+Thm.~\ref{thm:edroh_rescue}(i),(iii) &  & \id{support_ultrametric_all_trees}, \id{edroh_tree_conflict_localization} & PQ \\
+Thm.~\ref{thm:scope_ext}(i) fan-in LCA &  & \id{mixedDiff_evalWithG_eq_lcaSumG}, \id{mixedDiff_evalWithGList_eq_lcaSumGList} & PQ \\
+Thm.~\ref{thm:passive_lb} passive &  & \id{passive_root_indistinguishable_outside_allOnes} & P \\
+Thm.~\ref{thm:adaptive_lb}(ii) ternary &  & \id{ternary_tree_hit_count_le_pow3} & PQ \\
+Thm.~\ref{thm:noise_stab}(i)--(ii) &  & \id{noise_comparison_margins_int}, \id{noise_canonical_anchor_margins_int} & PQ \\
+\addlinespace[2pt]
+Thm.~\ref{thm:toffoli_readout}(iii) R1 & \textsf{ReadoutAndLiteral} & \id{even_weight_node_mod2_invisible}, \id{mod2_readout_blindness_witness} & PQ \\
+Thm.~\ref{thm:toffoli_readout}(iii) R2 &  & \id{mod_p_nonneg_injective}, \id{mod_p_signed_injective}, \id{mod_p_signed_boundary_collision} & PQ \\
+Thm.~\ref{thm:toffoli_readout}(ii) clean &  & \id{toffoli_word_uncompute_id_all_q}, \id{tree4_ancilla_compute_and_uncompute} & PQ/0 \\
+Thm.~\ref{thm:scope_ext}(ii) literal &  & \id{subMonomAlpha_shifted}, \id{evalWithAlpha_shifted}, \id{mixedDiffAt_evalWithAlpha_eq_lcaSum}, \id{star_alpha_indistinguishable_outside_spikes} & 0/PQ \\
+\addlinespace[2pt]
+Thm.~\ref{thm:scope_ext}(i) $g_x(U)$ & \textsf{BoundsAndGTree} & \id{gProbe_evalWithG_eq_activeSum}, \id{gProbe_evalSupport_pos_at_active_node} & PQ \\
+Thm.~\ref{thm:nonadapt_trichotomy}(i) &  & \id{singleton_neg_cd_identity_all_n} & PQ \\
+Thm.~\ref{thm:nonadapt_trichotomy}(ii) &  & \id{c4_swap_polynomial_id}, \id{c4_swap_agrees_outside_4cycle} & 0/PQ \\
+Thm.~\ref{thm:edroh_rescue}(ii) halving &  & \id{centroid_halving_bound} & PQ \\
+\midrule
+Text-proved clauses & Text proofs & Stirling expansion, K\H{o}v\'ari--S\'os--Tur\'an $\mathrm{ex}(n,C_4)$ bound, Farkas separations ($n=4,5$), Hoeffding union bound & n/a \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Coordinates use \id{BV} and \id{matMulBV}, while general fan-in trees use inductive \id{GTree}. Four
+standard-library Python replay modules in \id{verification/} verify all numerical witnesses,
+large-scale tree reconstructions, Farkas separations, and finite-shot simulations byte-for-byte
+against frozen logs with zero bytecode emission (Table~\ref{tab:replay_summary}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Exact deterministic Python replay verification suite in \texttt{verification/}.}\label{tab:replay_summary}
+\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}L{.28\linewidth}L{.26\linewidth}Y@{}}
+\toprule
+Replay script & Scope tested & Verified output \\
+\midrule
+\id{replay_monomial_weyl.py} & $q=1\dots 4$ (\id{R1.1}), $L=10,12$ (\id{R1.2}), $n=4$ Toffoli (\id{R1.3}) & Dense match on bijective/non-bijective $\pi$; $\Delta_2 = |\Phi|\Delta_2(\mathrm{src})$; mod-2 blind, $\mathbb{Z}/13\mathbb{Z}$ signed vs $\mathbb{Z}/7\mathbb{Z}$ rail exact \\
+\addlinespace[2pt]
+\id{replay_edroh_trees.py} & $n=3,4$ witnesses, \id{bal64}, \id{bal256}, \id{comb33}, fan-in $\ge 2$, literal shift & Single-rail FAIL vs dual-rail exact ($265$, $1{,}332$, $86$ queries, $1024/1024$ unseen); fan-in $n=15$ ($65$ queries), \id{star20} ($127<211$), $30$ random trees; $\bar\alpha$ shift \& $2^n-1$ spike \\
+\addlinespace[2pt]
+\id{replay_minimax_bounds.py} & Passive $n=4$, $(2n-3)!!$, $-1_{-cd}$, Farkas $n=4,5$, $C_4$ & $225/512$ exact; $n=65{,}536$ ratios $1.83383 \to \log_2 3$, $1.15701 \to 1$; $-1_{-cd}$ all $2^n$; $Q=7<11$ ($11/11$ $Q=6$ fail), $Q=11<16$ \\
+\addlinespace[2pt]
+\id{replay_noisy_shots.py} & $16\eta$ vs $9\eta$, noisy \id{bal64}/\id{bal256}/\id{comb33}, Hoeffding, Bernoulli & $20/20$ trials at $9\eta$; $100\%$ noisy topo ($\le 0.1479$ err); \id{bal256} $10{,}232{,}869{,}095{,}792$ shots ($\delta=10^{-4}$ vs $\ge 2^{255}$); $n=4$ $18{,}000$-shot simulation in $9$ queries \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\FloatBarrier
+
+\section{Scope Boundaries and Open Problems}\label{sec:scope}
+
+The query algorithms in Sections~\ref{sec:edroh_trees}--\ref{sec:noise} assume dual-rail access to
+$(f^{(s)}, f^{(p)})$ (Models~R2--R5) and distinct leaf labels in the tree~\eqref{eq:tree_fn}. Under
+mod-2 sign phase readout (Model~R1), even weights are unobservable. Under literal negation with an
+unknown mask $\alpha \in \{0,1\}^n$, single-node degree-$n$ stars force $\Omega(2^n)$ queries. In
+Model~R2, complex phase estimation $e^{2\pi i f/p}$ with $p > 2B$ single-rail ($p > B$ per dual rail)
+is needed because cosine real parts collapse signed amplitudes.
+
+Three structural open directions remain beyond the results proved here. First, while
+Theorem~\ref{thm:nonadapt_trichotomy} settles signed predetermined recovery at $1 + n + \binom{n}{2}$
+and establishes sub-quadratic positive/EDROH predetermined separation at $n=4,5$, determining the exact
+asymptotic predetermined scaling for unrestricted positive weights between $\Omega(n)$ and $O(n^2)$
+remains open. Second, extending constant-factor analysis of canonical left-representative anchoring to
+arbitrary fan-in subset probing $g_x(U)$ under bounded shot noise remains open. Third, when
+intermediate Hadamard mixing is inserted between Toffoli layers on cubic degree-three circuits, path
+amplitudes enter the $\#\mathrm{P}$-hard multi-path regime~\cite{Montanaro2017,Yang16} (Open
+Problem~3(a) of~\cite{Yang16}), pairing naturally with bounded-quadratization-width classification
+separate from the single-path hierarchical circuits treated here.
+
+\section*{Authorship, Availability, and Provenance}
+Won Chul Yang developed the dual-rail carrier foundations, the $T_0$ pointed-zero framework,
+negation-complexity filtration, socle-differential carry, receptor trichotomy, and EDROH defect
+formulation~\cite{Yang2,Yang3,Yang4,Yang6,Yang8,Yang9,Yang10,Yang11,Yang14,Yang15}. The general
+monomial Weyl chart laws, EDROH signed-tree dichotomy, baseline-subtracted arbitrary-fan-in subset
+probing, minimax lower bounds, canonical noise anchoring and shot-complexity bounds, core-only Lean~4
+library, Python verification suite, and manuscript were developed collaboratively with AI assistance,
+with the Lean~4 kernel (\id{v4.35.0}, \id{[propext, Quot.sound]}) acting as the acceptance gate.
+Correspondence may be sent to \href{mailto:wcy0969@gmail.com}{\texttt{wcy0969@gmail.com}}.
+
+\noindent Repository, \repo{edroh-hierarchical-tree-programming}.\\
+Series hub, \url{https://github.com/ycmath/dual-rail-carrier-program}.
+
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{1.0pt plus 0.4pt minus 0.3pt}\setlength{\parsep}{0pt}
+
+\bibitem{Yang2}
+W.~C.~Yang, \emph{The Cohomological Price of NOT}, Dual-Rail Carrier Program, Companion Release~2,
+Zenodo (2026). Concept DOI \doi{10.5281/zenodo.21774597}. \repo{cohomological-price-of-not}.
+
+\bibitem{Yang3}
+W.~C.~Yang, \emph{Finite-Energy Epistemic Logic with Conservative Pointed Extension and Negation
+Geometry}, Dual-Rail Carrier Program, Companion Release~3, Zenodo (2026).
+Concept DOI \doi{10.5281/zenodo.21800031}. \repo{finite-energy-epistemic-logic}.
+
+\bibitem{Yang4}
+W.~C.~Yang, \emph{The Price of NOT on D4}, Dual-Rail Carrier Program, Companion Release~4, Zenodo
+(2026). Concept DOI \doi{10.5281/zenodo.21800033}. \repo{price-of-not-on-d4}.
+
+\bibitem{Yang6}
+W.~C.~Yang, \emph{The Resolved-Face Crown of the Dual-Rail Carrier: Self-Dual Completeness, the
+Exact Count, and One-Constant Completion}, Dual-Rail Carrier Program, Companion Release~6, Zenodo
+(2026). Concept DOI \doi{10.5281/zenodo.21866741}. \repo{dual-rail-crown}.
+
+\bibitem{Yang8}
+W.~C.~Yang, \emph{No Genuine Degree-Three De Morgan Cohomology of the Dual-Rail Carrier, in Either
+Characteristic}, Dual-Rail Carrier Program, Companion Release~8, Zenodo (2026).
+Concept DOI \doi{10.5281/zenodo.21868927}. \repo{demorgan-degree-three-no-go}.
+
+\bibitem{Yang9}
+W.~C.~Yang, \emph{Carry and Associator Decouple by Bidegree: the Socle Differential of the
+Dual-Rail Carrier}, Dual-Rail Carrier Program, Companion Release~9, Zenodo (2026).
+Concept DOI \doi{10.5281/zenodo.21869439}. \repo{carry-bidegree-decoupling}.
+
+\bibitem{Yang10}
+W.~C.~Yang, \emph{The Dual-Rail Carry and the Bockstein Obstructions of CSS Codes Are Distinct
+Siblings: a Scoped No-Go}, Dual-Rail Carrier Program, Companion Release~10, Zenodo (2026).
+Concept DOI \doi{10.5281/zenodo.21869871}. \repo{carry-qec-distinct-siblings}.
+
+\bibitem{Yang11}
+W.~C.~Yang, \emph{The Carrier R-Flip: One Degree-One, 2-Primary Obstruction with Three Faces},
+Dual-Rail Carrier Program, Companion Release~11, Zenodo (2026).
+Concept DOI \doi{10.5281/zenodo.21870654}. \repo{carrier-r-flip}.
+
+\bibitem{Yang14}
+W.~C.~Yang, \emph{The One-Hot Law and the Assembly Dichotomy on Odd Flat Carriers}, Dual-Rail
+Carrier Program, Companion Release~14, Zenodo (2026).
+Concept DOI \doi{10.5281/zenodo.22069704}. \repo{onehot-assembly-dichotomy}.
+
+\bibitem{Yang15}
+W.~C.~Yang, \emph{From the Twisted Carry Defect to the Weyl--Clifford Operator Atlas:
+Central-Extension Realization, $\mathbb{F}_4$ Graeco-Latin Interleaving, and Epistemic Dual-Rail
+Holography}, Dual-Rail Carrier Program, Companion Release~15, Zenodo (2026).
+Concept DOI \doi{10.5281/zenodo.24722511}. \repo{dual-rail-weyl-clifford-atlas}.
+
+\bibitem{Yang16}
+W.~C.~Yang, \emph{Native Phase-Polynomial Execution, Optimal Deep Boundary Identification, and the
+Single-Hadamard Mixing Dichotomy on the Flat Weyl Operator Chart}, Dual-Rail Carrier Program,
+Companion Release~16, Zenodo (2026).
+Concept DOI \doi{10.5281/zenodo.24722581}. \repo{weyl-chart-boundary-identification}.
+
+\bibitem{Hoeffding1963}
+W.~Hoeffding, \emph{Probability inequalities for sums of bounded random variables}, J. Amer. Statist.
+Assoc. \textbf{58} (1963), no.~301, 13--30. DOI \doi{10.1080/01621459.1963.10500830}.
+
+\bibitem{KovariSosTuran1954}
+T.~K\H{o}v\'ari, V.~T.~S\'os and P.~Tur\'an, \emph{On a problem of K.~Zarankiewicz}, Colloq. Math.
+\textbf{3} (1954), no.~1, 50--57. DOI \doi{10.4064/cm-3-1-50-57}.
+
+\bibitem{KannanLawlerWarnow1996}
+S.~K.~Kannan, E.~L.~Lawler and T.~J.~Warnow, \emph{Determining the evolutionary tree using
+experiments}, J. Algorithms \textbf{21} (1996), no.~1, 26--50.
+DOI \doi{10.1006/jagm.1996.0035}.
+
+\bibitem{MacWilliamsSloane1977}
+F.~J.~MacWilliams and N.~J.~A.~Sloane, \emph{The Theory of Error-Correcting Codes}, North-Holland
+Mathematical Library \textbf{16}, North-Holland (1977), Ch.~13, 370--405.
+DOI \doi{10.1016/S0924-6509(08)70538-5}.
+
+\bibitem{Carlet2021}
+C.~Carlet, \emph{Boolean Functions for Cryptography and Coding Theory}, Cambridge University Press
+(2021), Sec.~5.2. DOI \doi{10.1017/9781108606806}.
+
+\bibitem{Montanaro2017}
+A.~Montanaro, \emph{Quantum circuits and low-degree polynomials over $\mathbb{F}_2$}, J. Phys. A:
+Math. Theor. \textbf{50} (2017), no.~8, 084002. DOI \doi{10.1088/1751-8121/aa565f}.
+
+\bibitem{Valiant1979}
+L.~G.~Valiant, \emph{The complexity of enumeration and reliability problems}, SIAM J. Comput.
+\textbf{8} (1979), no.~3, 410--421. DOI \doi{10.1137/0208032}.
+\end{thebibliography}
+\end{document}
