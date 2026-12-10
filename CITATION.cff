@@ -4,7 +4,7 @@ authors:
   - family-names: Yang
     given-names: Won Chul
 title: "Epistemic Dual-Rail Holographic Space Programming for Degree-Growing Hierarchical Circuits: Mixed-Difference LCA Recovery and Noisy Physical Sample Complexity"
-version: v1.0.0
+version: v1.0.1
 date-released: 2026-12-10
 license: Apache-2.0
 repository-code: "https://github.com/ycmath/edroh-hierarchical-tree-programming"
