@@ -1,7 +1,8 @@
 # Epistemic Dual-Rail Holographic Space Programming for Degree-Growing Hierarchical Circuits: Mixed-Difference LCA Recovery and Noisy Physical Sample Complexity
 
 **Won Chul Yang** — Independent Researcher, Republic of Korea (`wcy0969@gmail.com`)  
-Public edition v1.0 (2026) · Companion Release 18 of the Dual-Rail Carrier Program *(AI-collaborative release)*
+Public edition v1.0 (2026) · Companion Release 18 of the Dual-Rail Carrier Program *(AI-collaborative release)*  
+Concept DOI [10.5281/zenodo.25030131](https://doi.org/10.5281/zenodo.25030131)
 
 ---
 
@@ -141,3 +142,11 @@ total shots (`1.023 x 10^13` at `bal256`, `B=1039`, `delta=10^-4`, versus passiv
   - `replay_edroh_trees.py` -> `EDROH_TREES_RESULTS.out` (`n=3,4` witnesses, `bal64` `265`, `bal256` `1332`, `comb33` `86` on both positive & signed circuits + `CON` + `1024/1024` unseen, fan-in $\ge 2$ `run_adaptive_gtree` on `n=15` (`65`), `CE1`, `CE2`, `star20` (`127 < 211`), `30` random trees, literal-negated `n=4` & $2^n-1$ check).
   - `replay_minimax_bounds.py` -> `MINIMAX_BOUNDS_RESULTS.out` (`225/512`, `(2n-3)!!`, `log2(3)`, `-1_{-cd}` on `n=4,5,8`, `Q_signed(3)=4`, positive Farkas `n=4 Q=7 < 11` with `11/11 Q=6 fail`, `n=5 Q=11 < 16`, `C_4` obstruction).
   - `replay_noisy_shots.py` -> `NOISY_SHOTS_RESULTS.out` (`16*eta` witness, `20/20` canonical at `theta_min=9*eta`, noisy `bal64`/`bal256`/`comb33`, Hoeffding shot table, `18,000`-shot/rail `n=4` Bernoulli simulation).
+
+---
+
+## Availability
+
+Manuscript and artifacts, Concept DOI [10.5281/zenodo.25030131](https://doi.org/10.5281/zenodo.25030131).  
+Repository, [github.com/ycmath/edroh-hierarchical-tree-programming](https://github.com/ycmath/edroh-hierarchical-tree-programming).  
+Series hub, [github.com/ycmath/dual-rail-carrier-program](https://github.com/ycmath/dual-rail-carrier-program).

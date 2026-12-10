@@ -2,6 +2,8 @@
 
 **Won Chul Yang** — public edition v1.0 (2026) *(AI-collaborative release)*
 
+DOI: [10.5281/zenodo.25030131](https://doi.org/10.5281/zenodo.25030131)
+
 Part of the [Dual-Rail Carrier Program](https://github.com/ycmath/dual-rail-carrier-program) — the series hub (map, citation DAG, DOIs, release standards). Companion #18, directly extending [#15 (`dual-rail-weyl-clifford-atlas`, DOI: `10.5281/zenodo.24722511`)](https://doi.org/10.5281/zenodo.24722511) and [#16 (`weyl-chart-boundary-identification`, DOI: `10.5281/zenodo.24722581`)](https://doi.org/10.5281/zenodo.24722581), alongside [#3](https://doi.org/10.5281/zenodo.21800031), [#4](https://doi.org/10.5281/zenodo.21800033), and [#11](https://doi.org/10.5281/zenodo.21870654).  
 **Lean Toolchain:** `leanprover/lean4:v4.35.0` (core Lean 4 only — **no mathlib, zero `sorry`, zero `native_decide`, zero `Classical.choice`**)
 
